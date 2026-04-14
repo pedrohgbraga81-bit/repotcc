@@ -1,6 +1,6 @@
-<script src="js/jquery.js"></script> 
-<script src="js/popper.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
+<script src="{{ asset('davilla/js/jquery.js') }}"></script> 
+<script src="{{ asset ('davilla/js/popper.min.js') }}"></script>
+<script src="{{ asset ('davilla/js/bootstrap.min.js') }}"></script>
 <!--Revolution Slider-->
 <script src="plugins/revolution/js/jquery.themepunch.revolution.min.js"></script>
 <script src="plugins/revolution/js/jquery.themepunch.tools.min.js"></script>
@@ -15,8 +15,8 @@
 <script src="plugins/revolution/js/extensions/revolution.extension.video.min.js"></script>
 <script src="js/main-slider-script.js"></script>
 <!--Revolution Slider-->
-<script src="js/jquery.fancybox.js"></script>
-<script src="js/owl.js"></script>
-<script src="js/wow.js"></script>
-<script src="js/appear.js"></script>
-<script src="js/script.js"></script>
+<script src="{{ asset ('davilla/js/jquery.fancybox.js') }}"></script>
+<script src="{{ asset ('davilla/js/owl.js') }}"></script>
+<script src="{{ asset ('davilla/js/owl.js') }}"></script>
+<script src="{{ asset ('davilla/js/appear.js') }}"></script>
+<script src="{{ asset ('davilla/js/script.js') }}"></script>

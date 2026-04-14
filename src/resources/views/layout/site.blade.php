@@ -17,6 +17,6 @@
 
     </div>
 
-    @include(partials.scripts)
+    @include('partials.script')
 </body>
 </html>
