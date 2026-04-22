@@ -1,8 +1,8 @@
 <!-- Recipes Section  -->
  @php
-    $recipes = asset('davilla/images/img/recipes.png')
+ $receitas =  asset('davilla/images/img/receitas.png')
  @endphp
-    <section class="recipes-section" style="background-image: url('{{ $recipes }}');">
+    <section class="recipes-section" style="background-image: url('{{ $receitas }}');">
         <div class="auto-container">
             <div class="sec-title text-center">
                 <div class="divider"><img src="{{ asset('davilla/images/icons/divider_1.png') }}" alt=""></div>
@@ -13,7 +13,7 @@
             <div class="recipes-carousel owl-carousel owl-theme">
                 <!-- Recipe Block -->
                 <div class="recipe-block">
-                    <figure class="recipe-image"><img src="{{ asset('davilla/images/img/receitas.svg') }}" alt=""></figure>
+                    <figure class="recipe-image"><img src="" alt=""></figure>
                 </div>
 
                 <!-- Recipe Block -->

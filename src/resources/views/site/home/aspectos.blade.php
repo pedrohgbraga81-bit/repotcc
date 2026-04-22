@@ -1,6 +1,6 @@
 <!-- Features Section -->
  @php
-    $features = asset('davilla/images/img/features.png')
+    $features = asset('davilla/images/img/fundo.jpg')
  @endphp
     <div class="features-section">
         <div class="shape_wrapper shape_one">
