@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\View;
+use App\Models\Categoria;
 use Illuminate\Support\ServiceProvider;
+//use Illuminate\View\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +22,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('partials.header', function ($view) {
+            $categorias = Categoria::orderBy('nome_categoria')->get();
+
+            dd($categorias);
+
+            $view->with('categoria', $categorias);
+        });    
     }
 }
