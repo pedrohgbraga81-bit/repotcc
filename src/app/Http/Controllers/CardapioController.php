@@ -3,11 +3,26 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Categoria;
+use App\Models\Produto;
 
 class CardapioController extends Controller
 {
     public function cardapio()
     {
-        return view('site.cardapio.cardapio');
+        // Buscar categoria no banco para montar a lista de filtro
+        $filtroCategoria = Categoria::where('status_categoria', 'ATIVO')
+        ->orderBy('ordem_categoria')
+        ->get();
+
+        // Busca produtos ativos da categoria
+        $listaProduto = Produto::with('CategoriaProduto')
+        ->where('status_produto', 'ATIVO')
+        ->orderBy('ordem_produto')
+        ->get();
+        
+        //dd($listaProduto);
+
+        return view('site.cardapio.cardapio', compact('filtroCategoria', 'listaProduto'));
     }
 }

@@ -23,11 +23,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('partials.header', function ($view) {
-            $categorias = Categoria::orderBy('nome_categoria')->get();
+            $listaCategorias = Categoria::orderBy('nome_categoria')->get();
 
-            dd($categorias);
+            //dd($listaCategorias);
 
-            $view->with('categoria', $categorias);
+            $view->with('lista', $listaCategorias);
         });    
     }
 }
