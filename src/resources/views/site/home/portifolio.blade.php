@@ -10,7 +10,8 @@
                 <!-- Portfolio Block -->
                 <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">
                     <div class="inner-box">
-                        <div class="image-box"><figure class="image"><img src="https://via.placeholder.com/300x300" alt=""></figure></div>
+                        <div class="image-box">
+                            <figure class="image"><img src="{{ asset('davilla/images/portfolio/portfolio-1.png') }}" alt=""></figure></div>
                         <div class="portfolio-hover">
                             <div class="hover-effect">
                                 <svg x="0px" y="0px" viewBox="79 -202.7 1000 1000">
@@ -26,7 +27,8 @@
                 <!-- Portfolio Block -->
                 <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">
                     <div class="inner-box">
-                        <div class="image-box"><figure class="image"><img src="https://via.placeholder.com/300x300" alt=""></figure></div>
+                        <div class="image-box">
+                            <figure class="image"><img src="{{ asset('davilla/images/portfolio/portfolio-2.png') }}" alt=""></figure></div>
                         <div class="portfolio-hover">
                             <div class="hover-effect">
                                 <svg x="0px" y="0px" viewBox="79 -202.7 1000 1000">
@@ -42,7 +44,8 @@
                 <!-- Portfolio Block -->
                 <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">
                     <div class="inner-box">
-                        <div class="image-box"><figure class="image"><img src="https://via.placeholder.com/300x300" alt=""></figure></div>
+                        <div class="image-box">
+                            <figure class="image"><img src="{{ asset('davilla/images/portfolio/portfolio-3.png') }}" alt=""></figure></div>
                         <div class="portfolio-hover">
                             <div class="hover-effect">
                                 <svg x="0px" y="0px" viewBox="79 -202.7 1000 1000">
@@ -58,7 +61,7 @@
                 <!-- Portfolio Block -->
                 <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">
                     <div class="inner-box">
-                        <div class="image-box"><figure class="image"><img src="https://via.placeholder.com/300x300" alt=""></figure></div>
+                        <div class="image-box"><figure class="image"><img src="{{ asset('davilla/images/portfolio/portfolio-4.png') }}" alt=""></figure></div>
                         <div class="portfolio-hover">
                             <div class="hover-effect">
                                 <svg x="0px" y="0px" viewBox="79 -202.7 1000 1000">
@@ -74,7 +77,7 @@
                 <!-- Portfolio Block -->
                 <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">
                     <div class="inner-box">
-                        <div class="image-box"><figure class="image"><img src="https://via.placeholder.com/300x300" alt=""></figure></div>
+                        <div class="image-box"><figure class="image"><img src="{{ asset('davilla/images/portfolio/portfolio-1.png') }}" alt=""></figure></div>
                         <div class="portfolio-hover">
                             <div class="hover-effect">
                                 <svg x="0px" y="0px" viewBox="79 -202.7 1000 1000">
@@ -90,7 +93,7 @@
                 <!-- Portfolio Block -->
                 <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">
                     <div class="inner-box">
-                        <div class="image-box"><figure class="image"><img src="https://via.placeholder.com/300x300" alt=""></figure></div>
+                        <div class="image-box"><figure class="image"><img src="{{ asset('davilla/images/portfolio/portfolio-2.png') }}" alt=""></figure></div>
                         <div class="portfolio-hover">
                             <div class="hover-effect">
                                 <svg x="0px" y="0px" viewBox="79 -202.7 1000 1000">
@@ -106,7 +109,7 @@
                 <!-- Portfolio Block -->
                 <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">
                     <div class="inner-box">
-                        <div class="image-box"><figure class="image"><img src="https://via.placeholder.com/300x300" alt=""></figure></div>
+                        <div class="image-box"><figure class="image"><img src="{{ asset('davilla/images/portfolio/portfolio-3.png') }}" alt=""></figure></div>
                         <div class="portfolio-hover">
                             <div class="hover-effect">
                                 <svg x="0px" y="0px" viewBox="79 -202.7 1000 1000">
@@ -122,7 +125,7 @@
                 <!-- Portfolio Block -->
                 <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">
                     <div class="inner-box">
-                        <div class="image-box"><figure class="image"><img src="https://via.placeholder.com/300x300" alt=""></figure></div>
+                        <div class="image-box"><figure class="image"><img src="{{ asset('davilla/images/portfolio/portfolio-4.png') }}" alt=""></figure></div>
                         <div class="portfolio-hover">
                             <div class="hover-effect">
                                 <svg x="0px" y="0px" viewBox="79 -202.7 1000 1000">

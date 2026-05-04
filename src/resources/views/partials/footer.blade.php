@@ -1,7 +1,10 @@
 <!-- Main Footer -->
+ @php
+ $footerBg = asset('davilla/images/img/35.jpg')
+ @endphp
     <footer class="main-footer">
         <div class="shape_wrapper shape_one">
-            <div class="shape_inner" style="background-image: url(https://via.placeholder.com/1920x600);"><div class="overlay"></div></div>
+            <div class="shape_inner" style="background-image: url('{{ $footerBg }}');"><div class="overlay"></div></div>
         </div>
 
         <!--Widgets Section-->
@@ -47,7 +50,7 @@
                     <div class="footer-column col-lg-4 col-md-12 col-sm-12">
                         <!--Footer Column-->
                         <div class="footer-widget logo-widget">
-                            <figure class="footer-logo"><img src="{{ asset('davilla/images/footer-logo.png') }}" alt=""></figure>
+                            <figure class="footer-logo"><img src="{{ asset('davilla/images/the-gusta-logo.svg') }}" alt=""></figure>
                         </div>
                     </div>
 
@@ -66,7 +69,7 @@
                                 <form method="post" action="#" id="subscribe-form">
                                     <div class="form-group"><div class="response"></div></div>
                                     <div class="form-group">
-                                        <input type="email" name="email" class="email" value="" placeholder="Your Email Address" required>
+                                        <input type="email" name="email" class="email" value="" placeholder="Your Email Address" required="">
                                         <button type="button" id="subscribe-newslatters" class="theme-btn"><span class="flaticon-note"></span></button>
                                     </div>
                                 </form>

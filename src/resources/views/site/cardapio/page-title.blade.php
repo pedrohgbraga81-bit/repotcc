@@ -1,6 +1,6 @@
     <!--Page Title-->
     @php
-    $pageTitle = asset('davilla/images/34.jpg');
+    $pageTitle = asset('davilla/images/img/34.jpg');
     @endphp
     <section class="page-title" style="background-image:url('{{ $pageTitle }}')">
         <div class="auto-container">

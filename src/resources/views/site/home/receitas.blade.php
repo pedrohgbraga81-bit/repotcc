@@ -13,17 +13,17 @@
             <div class="recipes-carousel owl-carousel owl-theme">
                 <!-- Recipe Block -->
                 <div class="recipe-block">
-                    <figure class="recipe-image"><img src="" alt=""></figure>
+                    <figure class="recipe-image"><img src="{{ asset('davilla/images/main-slider/desk_01.png') }}" alt=""></figure>
                 </div>
 
                 <!-- Recipe Block -->
                 <div class="recipe-block">
-                    <figure class="recipe-image"><img src="https://via.placeholder.com/1100x630" alt=""></figure>
+                    <figure class="recipe-image"><img src="{{ asset('davilla/images/main-slider/desk_02.png') }}" alt=""></figure>
                 </div>
 
                 <!-- Recipe Block -->
                 <div class="recipe-block">
-                    <figure class="recipe-image"><img src="https://via.placeholder.com/1100x630" alt=""></figure>
+                    <figure class="recipe-image"><img src="{{ asset('davilla/images/main-slider/desk_03.png') }}" alt=""></figure>
                 </div>
             </div>
         </div>
