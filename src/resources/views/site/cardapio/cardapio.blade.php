@@ -2,7 +2,7 @@
 
 @section('content')
 
-@include('site.cardapio.page-title')
+@include('site.cardapio.titulo-cardapio')
 @include('site.cardapio.portfolio-section')
 
 @endsection

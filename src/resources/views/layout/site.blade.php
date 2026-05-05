@@ -36,7 +36,7 @@
 
     @include('partials.script')
 
-    @stack('plugins')
+    @stack('plugins') <!-- Permite que uma página especifica carregue um script -->
 
     <script src="{{ asset ('davilla/js/script.js') }}"></script>
 
