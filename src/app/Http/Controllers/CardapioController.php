@@ -35,6 +35,16 @@ class CardapioController extends Controller
 
         // dd($produto);
 
-        return view('site.cardapio.produto', compact('produto'));
+        $produtosRelacionados = Produto::where('status_produto', 'ATIVO')
+        ->where('id_categoria', $produto->id_categoria)
+        ->where('id_produto', '!=', $produto->id_produto)
+        ->orderBy('ordem_produto')
+        ->get();
+
+        $listaCategoria = Categoria::where('status_categoria', 'ATIVO')
+        ->orderBy('ordem_categoria')
+        ->get();
+
+        return view('site.produto.produto', compact('produto', 'produtosRelacionados', 'listaCategoria'));
     }
 }

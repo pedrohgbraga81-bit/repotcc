@@ -4,10 +4,10 @@ $pageTitle = asset('davilla/images/img/34.jpg');
 @endphp
 <section class="page-title" style="background-image:url('{{ $pageTitle }}')">
     <div class="auto-container">
-        <h1>Shop</h1>
+        <h1>Pedidos</h1>
         <ul class="page-breadcrumb">
             <li><a href="index.html">home</a></li>
-            <li>Shop</li>
+            <li>Pedidos</li>
         </ul>
     </div>
 </section>

@@ -6,7 +6,7 @@
         <!-- Main box -->
         <div class="main-box">
             <div class="menu-box">
-                <div class="logo"><a href="index.html"><img src="{{ asset('davilla/images/the-gusta-logo.svg') }}" alt="" title=""></a></div>
+                <div class="logo"><a href="index.html"><img src="{{ asset('davilla/images/img/logo-davilla.svg') }}" alt="" title=""></a></div>
 
                 <!--Nav Box-->
                 <div class="nav-outer clearfix">
@@ -20,7 +20,7 @@
                                     <ul>
                                        @forelse($lista as $linha)
                                         <li><a href="{{ route('cardapio.categoria',$linha->id_categoria) }}">{{ $linha->nome_categoria }}</a></li>
-                                        @Empty
+                                        @empty
                                         <li>Nenhuma Categoria</li>
                                         @endforelse
                                     </ul>
@@ -32,10 +32,11 @@
                                 <li class="dropdown"><a href="{{ route('regiao.index') }}">Região</a>
                                     <ul>
                                         <li><a href="#">Região nível 1</a></li>
-                                        <li class="dropdown"><a href="#">Região nível 1</a></li>
+                                        <li class="dropdown"><a href="#">Região nível 1</a>
                                             <ul>
                                                 <li><a href="#">Região nível 2</a></li>
                                             </ul>
+                                        </li>
                                     </ul>
                                 </li>
                                 <li><a href="{{ asset('contato') }}">Contatos</a></li>
@@ -90,7 +91,7 @@
             <div class="auto-container clearfix">
                 <!--Logo-->
                 <div class="logo">
-                    <a href="#" title="Sticky Logo"><img src="{{ asset('davilla/images/the-gusta-logo.svg') }}" alt="Sticky Logo"></a>
+                    <a href="#" title="Sticky Logo"><img src="{{ asset('davilla/images/img/logo-davilla.svg') }}" alt="Sticky Logo"></a>
                 </div>
 
                 <!--Nav Outer-->
