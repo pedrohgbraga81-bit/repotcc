@@ -6,7 +6,7 @@
 
         <div class="auto-container">
             <div class="sec-title light text-center">
-                <h2>Clients Say</h2>
+                <h2>Quem provou, recomenda</h2>
             </div>
 
             <!-- Testimonial Carousel -->

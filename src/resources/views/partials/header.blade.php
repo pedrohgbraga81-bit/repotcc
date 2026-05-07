@@ -39,7 +39,7 @@
                                         </li>
                                     </ul>
                                 </li>
-                                <li><a href="{{ asset('contato') }}">Contatos</a></li>
+                                <li><a href="{{ asset('contato') }}">Contato</a></li>
                             </ul>
                         </div>
                     </nav>

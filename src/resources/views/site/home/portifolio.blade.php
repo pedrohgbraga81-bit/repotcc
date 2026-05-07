@@ -3,7 +3,9 @@
         <div class="auto-container">
             <div class="sec-title text-center">
                 <div class="divider"><img src="{{ asset('davilla/images/icons/divider_1.png') }}" alt="TESTE"></div>
-                <h2>Our Creations</h2>
+                <span class="sub-title">Nossa Vitrine</span>
+                <h2>Nossas delícias Especiais</h2>
+                <p>Conheça algumas das criações da DaVilla, preparadas com carinho para unir sabor, leveza e uma apresentação que encanta em cada detalhe.</p>
             </div>
 
             <div class="row">
