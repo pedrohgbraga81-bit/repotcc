@@ -15,7 +15,7 @@
                     <!-- cake img -->
                     <div class="icon icon_heart"></div>
                 </div>
-                <h1>Sausável com sabor de verdade</h1>
+                <h1>Saudável com sabor de verdade</h1>
                 <p>Na DaVilla, cada detalhe é pensado para unir beleza, cuidado e praticidade. Conheça nossas opções de bolos, doces e encomendas especiais para adoçar o seu dia com equilibrio e muito carinho.</p>
                 <div class="btn-box">
                     <a href="{{ route('cardapio.index') }}" class="theme-btn btn-style-one large"><span></span>Cardápio<span></span></a>

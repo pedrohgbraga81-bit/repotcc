@@ -8,7 +8,7 @@ class ProdutoController extends Controller
 {
     public function produto()
     {
-    
+        
     }
 
     

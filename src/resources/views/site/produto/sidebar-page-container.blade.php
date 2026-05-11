@@ -36,7 +36,7 @@
                                             <div class="item-quantity">Quantidade <input class="qty" type="number" value="1" name="quantity"></div>
                                             <button type="button" class="theme-btn add-to-cart"><span class="btn-title">Add a reserva</span></button>
                                             <ul class="product-meta">
-                                                <li class="posted_in">Categoria: <a href="#">{{ $produto->CategoriaProduto->nome_categoria }}e</a></li>
+                                                <li class="posted_in">Categoria: <a href="{{ route('cardapio.categoria', $produto->id_categoria) }}">{{ $produto->CategoriaProduto->nome_categoria }}</a></li>
                                             </ul>
                                         </div>
                                     </div>
@@ -173,13 +173,20 @@
                                             <div class="image-box">
                                                 <div class="sale-tag">sale!</div>
                                                 <figure class="image">
-                                                    <a href="{{ asset('davilla/images/'. $produtoRelacionado->foto_produto) }}"><img src="{{ asset('davilla/images/'. $produtoRelacionado->foto_produto) }}" alt=""></a>
+                                                    <a href="{{ route('cardapio.produto', $produtoRelacionado->slug_produto) }}"><img src="{{ asset('davilla/images/'. $produtoRelacionado->foto_produto) }}" alt=""></a>
                                                 </figure>
                                                 <div class="btn-box"><a href="shopping-cart.html">Add a reserva</a></div>
                                             </div>
                                             <div class="lower-content">
                                                 <h4 class="name"><a href="{{$produtoRelacionado->slug_produto}}">{{ $produtoRelacionado->nome_produto }}</a></h4>
-                                                <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
+                                                <div class="rating">
+                                                    <span class="fa fa-star"></span>
+                                                    <span class="fa fa-star"></span>
+                                                    <span class="fa fa-star"></span>
+                                                    <span class="fa fa-star"></span>
+                                                    <span class="fa fa-star light">
+                                                    </span>
+                                                </div>
 
                                                 <div class="price">{{ number_format($produtoRelacionado->valor_produto, 2, ',' , '.') }}</div>
                                             </div>
@@ -234,7 +241,7 @@
                                 <h3 class="widget-title">Categorias</h3>
                                 <ul class="tag-list clearfix">
                                     @foreach($listaCategoria as $linha)
-                                    <li><a href="#">{{ $linha->nome_categoria }}</a></li>
+                                    <li><a href="{{ route('cardapio.categoria', $linha->id_categoria) }}">{{ $linha->nome_categoria }}</a></li>
                                     @endforeach
                                 </ul>
                             </div>

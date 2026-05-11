@@ -21,6 +21,7 @@ Route::get('/produto/produto/{slug}', [CardapioController::class, 'showProduto']
 
 Route::get('/pedidos', [PedidosController::class, 'pedidos'])->name('pedidos');
 Route::get('/regiao', [RegiaoController::class, 'regiao'])->name('regiao.index');
+
 // Submenu Região
 Route::get('/regiao/area/{id}', [RegiaoController::class, 'show'])->name('regiao.area');
 

@@ -34,3 +34,7 @@
 .call-to-action a{
     color: #fff;
 }
+
+.portfolio-block .portfolio-hover h3 a{
+    color: #000;
+}
