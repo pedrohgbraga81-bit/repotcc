@@ -5,23 +5,32 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Categoria;
 use App\Models\Produto;
+use App\Models\Banner;
 
 class HomeController extends Controller
 {
     public function home()
     {
-        $listaCategoria = Categoria::where('status_categoria', 'ATIVO')
-        ->orderBy('ordem_categoria')
+        $imagemBanner = Banner::where('status_banner', 'ATIVO')
+        ->inRandomOrder()
+        ->get();
+
+        $filtroCategoria = Categoria::where('status_categoria', 'ATIVO')
+        ->inRandomOrder()
         ->get();
 
         
         // Busca produtos ativos da categoria
         $listaProduto = Produto::with('CategoriaProduto')
         ->where('status_produto', 'ATIVO')
-        ->orderBy('ordem_produto')
+        ->inRandomOrder()
+        ->limit(8)
         ->get();
         
 
-        return view('site.home.home', compact('listaCategoria', 'listaProduto'));
+        return view('site.home.home', compact('filtroCategoria', 'listaProduto', 'imagemBanner'));
     }
+
+    
+    
 }

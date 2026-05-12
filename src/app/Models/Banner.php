@@ -9,6 +9,8 @@ class Banner extends Model
     protected $table = "tbl_banner";
     protected $primaryKey = 'id_banner';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'id_banner',
         'nome_banner',

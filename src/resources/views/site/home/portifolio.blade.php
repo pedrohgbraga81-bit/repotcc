@@ -10,7 +10,7 @@
 
         <div class="row">
             <!-- Portfolio Block -->
-            @foreach ($listaProduto as $linha)
+            @foreach ($listaProduto->shuffle()->take(8) as $linha)
 
 
             <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">

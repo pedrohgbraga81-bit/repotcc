@@ -12,7 +12,7 @@
             </div>
             <!-- Services Carousel -->
             <div class="services-carousel owl-carousel owl-theme">
-                @foreach ( $listaCategoria as $linha)
+                @foreach ( $filtroCategoria as $linha)
                 
                 <!-- Service Block -->
                 <div class="service-block">
