@@ -149,3 +149,29 @@ UPDATE tbl_produtos SET slug_produto = 'cafe-expresso' WHERE id_produto = 9;
 UPDATE tbl_produtos SET slug_produto = 'cappuccino-cremoso' WHERE id_produto = 10;
 UPDATE tbl_produtos SET slug_produto = 'kit-presente-fit' WHERE id_produto = 11;
 UPDATE tbl_produtos SET slug_produto = 'kit-cafe-saudavel' WHERE id_produto = 12;
+
+CREATE TABLE tbl_itens_kit(
+id_item_kit INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+id_kit_produto INT NOT NULL,
+id_produto INT NOT NULL, 
+quantidade_item_kit DOUBLE(10,2) NOT NULL,
+ordem_item_kit INT NOT NULL
+);
+
+CREATE TABLE tbl_kit_produtos(
+id_kit_produto INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+nome_kit_produto VARCHAR(50) NOT NULL,
+descricao_kit_produto TEXT NOT NULL,
+valor_kit_produto DECIMAL NOT NULL,
+status_kit_produto VARCHAR(10) NOT NULL DEFAULT 'ATIVO'
+);
+
+ALTER TABLE tbl_itens_kit
+ADD CONSTRAINT fk_itens_kit_produto
+FOREIGN KEY (id_produto)
+REFERENCES tbl_produto (id_produto);
+
+ALTER TABLE tbl_itens_kit
+ADD CONSTRAINT fk_itens_kit_kit_produto
+FOREIGN KEY (id_kit_produto)
+REFERENCES tbl_kit_produtos (id_kit_produto);

@@ -9,6 +9,7 @@ use App\Http\Controllers\Site\RegiaoController;
 use App\Http\Controllers\Site\ContatoController;
 // Admin \\
 use App\Http\Controllers\Admin\DashController;
+use App\Http\Controllers\Admin\CategoriaController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +38,8 @@ Route::get('/contato', [ContatoController::class, 'contato'])->name('contato');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashController::class, 'index'])->name('dash');
+
+    Route::get('/categorias', [CategoriaController::class, 'index'])->name('categoria.index');
 });
 
 
