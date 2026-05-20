@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     @include('partials.head')
+    @vite(['resources/js/app.js'])
 </head>
 <body>
     <div class="page-wrapper">

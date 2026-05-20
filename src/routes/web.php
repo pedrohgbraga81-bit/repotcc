@@ -11,6 +11,7 @@ use App\Http\Controllers\Site\ContatoController;
 use App\Http\Controllers\Admin\DashController;
 use App\Http\Controllers\Admin\CategoriaController;
 
+use App\Http\Controllers\Admin\ProdutoController;
 use Illuminate\Support\Facades\Route;
 
 // Rotas \\
@@ -40,6 +41,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashController::class, 'index'])->name('dash');
 
     Route::get('/categorias', [CategoriaController::class, 'index'])->name('categoria.index');
+    Route::post('/categorias', [CategoriaController::class, 'store'])->name('categoria.store');
+    Route::patch('/categorias/{id}/desativar', [CategoriaController::class, 'desativar'])->name('categoria.desativar');
+    Route::patch('/categorias/{id}/ativar', [CategoriaController::class, 'ativar'])->name('categoria.ativar');
+    
+
+    Route::get('/produto', [ProdutoController::class, 'index'])->name('produto.index');
 });
 
 
