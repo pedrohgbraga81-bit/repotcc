@@ -48,7 +48,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse($categorias as $linha)
+                            @forelse($categoria as $linha)
                             <tr class="align-middle">
                                 <td>{{ $linha->ordem_categoria }}</td>
                                 <td>{{ $linha->nome_categoria }}</td>
@@ -62,10 +62,14 @@
                                 </td>
                                 <td>
 
+                                    <!-- Editar Categoria -->
                                     <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalEditarCategoria{{ $linha->id_categoria }}">
-                                        <i class="bi bi-pencil"></i>
+                                        <i class="bi bi-arrow-counterclockwise"></i>
                                     </button>
 
+                                    @include('admin.categoria.modal.editar', ['categorias' => $linha])
+
+                                    <!-- Desativar Categoria -->
                                     @if ($linha->status_categoria === 'ATIVO')
                                     <form action="{{ route('admin.categoria.desativar', $linha->id_categoria) }} " method="POST">
                                         @csrf
@@ -75,6 +79,8 @@
                                         </button>
                                     </form>
                                     @else
+
+                                    <!-- Ativar Categoria -->
                                     <form action="{{ route('admin.categoria.ativar', $linha->id_categoria) }} " method="POST">
                                         @csrf
                                         @method('PATCH')
@@ -130,6 +136,7 @@
 
 
 @include('admin.categoria.modal.criar')
+
 
 
 
