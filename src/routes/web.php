@@ -49,6 +49,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/produto', [ProdutoController::class, 'index'])->name('produto.index');
     Route::post('/produto', [ProdutoController::class, 'store'])->name('produto.store');
+    Route::patch('/produto/{id}/desativar', [ProdutoController::class, 'desativar'])->name('produto.desativar');
+    Route::patch('/produto/{id}/ativar', [ProdutoController::class, 'ativar'])->name('produto.ativar');
+    Route::put('/produto/{id}', [ProdutoController::class, 'update'])->name('produto.update');
 });
 
 

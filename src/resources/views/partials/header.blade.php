@@ -14,6 +14,7 @@
                     <nav class="main-menu navbar-expand-md navbar-light">
                         <div class="collapse navbar-collapse clearfix" id="navbarSupportedContent">
                             <ul class="navigation menu-left clearfix">
+                                
                                 <li><a href="{{ route('home') }}">Home</a></li>
                                 <li><a href="{{ route('sobre') }}">Sobre</a></li>
                                 <li class="dropdown"><a href="{{ route('cardapio.index') }}">Cardápio</a>
@@ -40,14 +41,19 @@
                                     </ul>
                                 </li>
                                 <li><a href="{{ asset('contato') }}">Contato</a></li>
+                                <a href="{{ route('admin.dash') }}"><i class="icon flaticon-commerce"></i></a>
+
                             </ul>
                         </div>
                     </nav>
                     <!-- Main Menu End-->
 
+                    
+
                     <div class="outer-box clearfix">
                         <!-- Shoppping Car -->
                         <div class="cart-btn">
+                            
                             <a href="shopping-cart.html"><i class="icon flaticon-commerce"></i> <span class="count">2</span></a>
 
                             <div class="shopping-cart">
@@ -80,6 +86,7 @@
                         <!-- Search Btn -->
                         <div class="search-box">
                             <button class="search-btn"><i class="fa fa-search"></i></button>
+                            
                         </div>
                     </div>
                 </div>

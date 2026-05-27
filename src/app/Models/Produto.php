@@ -11,8 +11,8 @@ class Produto extends Model
     protected $primaryKey = 'id_produto';
     public $timestamps = true;
     
-    const CREATE_AT = 'criado_em_produto';
-    const UPDATE_AT = 'atualizado_em_produto';
+    const CREATED_AT = 'criado_em_produto';
+    const UPDATED_AT = 'atualizado_em_produto';
 
     protected $fillable = [
         'nome_produto',

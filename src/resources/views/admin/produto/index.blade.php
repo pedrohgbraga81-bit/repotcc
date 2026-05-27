@@ -79,6 +79,7 @@
                                 <td>R${{ $linha->valor_produto }}</td>
                                 <td>{{ $linha->destaque_produto }}</td>
                                 <td>
+
                                     @if($linha->status_produto === 'ATIVO')
                                     <span class="badge text-bg-success">Ativo</span>
                                     @else
@@ -87,13 +88,33 @@
                                 </td>
                                 <td>
 
-                                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalEditarproduto{{ $linha->id_produto }}">
-                                        <i class="bi bi-pencil"></i>
+                                    <!-- Editar produto -->
+                                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalEditarProduto{{ $linha->id_produto }}">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
                                     </button>
 
-                                    <button type="button" class="btn btn-danger">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
+                                    @include('admin.produto.modal.editar', ['produto' => $linha])
+
+                                    <!-- Desativar produto -->
+                                    @if ($linha->status_produto === 'ATIVO')
+                                    <form action="{{ route('admin.produto.desativar', $linha->id_produto) }} " method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-danger">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </form>
+                                    @else
+
+                                    <!-- Ativar produto -->
+                                    <form action="{{ route('admin.produto.ativar', $linha->id_produto) }} " method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-danger">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                    </form>
+                                    @endif
 
                                 </td>
                             </tr>
