@@ -41,7 +41,7 @@
                                     </ul>
                                 </li>
                                 <li><a href="{{ asset('contato') }}">Contato</a></li>
-                                <a href="{{ route('admin.dash') }}"><i class="icon flaticon-commerce"></i></a>
+
 
                             </ul>
                         </div>

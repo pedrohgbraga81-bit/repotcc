@@ -175,3 +175,23 @@ ALTER TABLE tbl_itens_kit
 ADD CONSTRAINT fk_itens_kit_kit_produto
 FOREIGN KEY (id_kit_produto)
 REFERENCES tbl_kit_produtos (id_kit_produto);
+
+INSERT INTO tbl_usuario(
+nome_usuario,
+email_usuario,
+senha_usuario,
+perfil_usuario,
+foto_usuario,
+status_usuario,
+criado_em_usuario,
+atualizado_em_usuario
+)VALUES(
+'Henrique Gomes',
+'admin@thegusta.com',
+'$2y$10$P4fCEF7jLyIeIzjOVTK8MO6/e0Gxc2alHoG4ulsYw/6V0J18Z/SXK',
+'Administrador',
+'default.png',
+'ATIVO',
+NOW(),
+NOW()
+);
