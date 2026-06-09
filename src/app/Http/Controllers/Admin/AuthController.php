@@ -26,7 +26,7 @@ class AuthController extends Controller
         // Credenciais nescessarias para o USER/FUNCIONARIO logar na aplicação:
         $user = [
             'email_usuario'     => $request->email_usuario,
-            'password'          => $request->senha_usuario,
+            'password'     => $request->senha_usuario,
             'status_usuario'    => 'ATIVO',
         ];
 

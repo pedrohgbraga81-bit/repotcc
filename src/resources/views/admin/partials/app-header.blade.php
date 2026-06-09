@@ -166,13 +166,13 @@
                   class="user-image rounded-circle shadow"
                   alt="{{ $usuarioLogado->nome_usuario }}"
                 />
-                <span class="d-none d-md-inline">{{ $usuarioLogado->$nome_usuario }}</span>
+                <span class="d-none d-md-inline">{{ $usuarioLogado->nome_usuario }}</span>
               </a>
               <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                 <!--begin::User Image-->
                 <li class="user-header text-bg-primary">
                   <img
-                    src="{{ $foto_usuario }}"
+                    src="{{ $fotoUsuario }}"
                     class="rounded-circle shadow"
                     alt="{{ $usuarioLogado->nome_usuario }}"
                   />
