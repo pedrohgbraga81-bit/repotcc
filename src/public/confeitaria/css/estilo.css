@@ -1,21 +1,43 @@
+:root{
+    --azul-principal: #00bbf1;
+    --laranja-principal: #071a2b;
+    --branco: #FFFFFF;
+    --texto: #17202B;
+}    
+
+ .menu-wave{
+    background-color: var(--branco);
+ }
+
 .logo{
     width: 200px;
+}
+
+.search-box{
+    margin-left: 10px;
+    position:relative;
+    top: 5px;
 }
 
 .logo img {
     margin-top: 20px;
     width: 100%;
     margin-left: -14px;
+    background-color: #fff;
+    border-radius: 100px;
 }
 
 .sticky-header .logo img {
     margin-top: -10px;
-    width: 30%;
-    margin-left: 37px;
+    width: 40%;
+    margin-left: 50px;
 }
 
 .footer-logo img{
     max-width: 70%;
+    background-color: var(--branco);
+    border-radius: 80px;
+
 }
 
 .service-block .image img {
@@ -32,13 +54,34 @@
 }
 
 .call-to-action a{
-    color: #fff;
+    color: var(--branco) ;
 }
 
 .portfolio-block .portfolio-hover h3 a{
-    color: #000;
+    color: var(--texto);
 }
 
 .pricing-table .image-box .image img {
     border-radius: 100px;
+}
+
+.about-section-two.alternate{
+    background-color: var(--branco);
+}
+
+.scroll-to-top.scroll-to-target{
+    color: var(--laranja-principal)
+}
+
+.call-to-action{
+    background-color: var(--branco);
+}
+
+.login-box .login-logo img{
+    height: 100px;
+    width: 100px;
+}
+
+.login-card-body{
+    border-radius: 25px;
 }

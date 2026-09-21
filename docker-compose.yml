@@ -1,3 +1,5 @@
+
+
 services:
   nginx:
     image: nginx:1.27-alpine
@@ -10,7 +12,7 @@ services:
       - php
     networks:
       - laravel
-
+      
   php:
     build:
       context: .

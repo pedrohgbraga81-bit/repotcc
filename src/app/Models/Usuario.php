@@ -6,7 +6,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Usuario extends Authenticatable
 {
-    protected $table = 'tbl_usuario';
+    protected $table = 'tbl_usuarios';
     protected $primaryKey = 'id_usuario';
     public $timestamps = true;
 

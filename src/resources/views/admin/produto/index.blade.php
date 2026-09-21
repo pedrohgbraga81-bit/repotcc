@@ -9,20 +9,43 @@
 @section('content')
 
 <div class="app-content">
-    <!--begin::Container-->
     <div class="container-fluid">
-        <!--begin::Row-->
+        <div class="dv-page-intro">
+            <div>
+                <span class="dv-eyebrow">CATÁLOGO</span>
+                <h1>Seus produtos</h1>
+                <p>Gerencie os sabores, preços e destaques do cardápio DaVilla.</p>
+            </div>
+            <button type="button" class="btn btn-primary dv-main-action" data-bs-toggle="modal" data-bs-target="#modalNovoProduto">
+                <i class="bi bi-plus-lg"></i>
+                Novo produto
+            </button>
+        </div>
+
+        <div class="dv-summary-grid">
+            <div class="dv-summary-card">
+                <span class="dv-summary-icon dv-summary-icon-teal"><i class="bi bi-cake2"></i></span>
+                <div><strong>{{ $produtos->count() }}</strong><small>Total de produtos</small></div>
+            </div>
+            <div class="dv-summary-card">
+                <span class="dv-summary-icon dv-summary-icon-green"><i class="bi bi-check2-circle"></i></span>
+                <div><strong>{{ $produtos->where('status_produto', 'ATIVO')->count() }}</strong><small>Produtos ativos</small></div>
+            </div>
+            <div class="dv-summary-card">
+                <span class="dv-summary-icon dv-summary-icon-pink"><i class="bi bi-star"></i></span>
+                <div><strong>{{ $produtos->where('destaque_produto', 'SIM')->count() }}</strong><small>Em destaque</small></div>
+            </div>
+        </div>
+
         <div class="row">
 
-            <div class="card">
+            <div class="card dv-management-card">
                 <div class="card-header">
-                    <h3 class="card-title">Gerenciamento de Produtos</h3>
-                    <div class="card-tools">
-                        <button type="button" class="btn btn-primary mb-2" data-bs-toggle="modal" data-bs-target="#modalNovoProduto">
-                            <i class="bi bi-plus-circle"></i>
-                            Novo Produto
-                        </button>
+                    <div>
+                        <h3 class="card-title">Todos os produtos</h3>
+                        <p class="dv-card-subtitle">Mantenha as informações do cardápio atualizadas.</p>
                     </div>
+                    <span class="dv-record-count">{{ $produtos->count() }} registros</span>
                 </div>
                 <!-- /.card-header 
                  
@@ -42,17 +65,18 @@
                 
                 -->
                 <div class="card-body p-0">
-                    <table class="table table-striped">
+                    <div class="table-responsive">
+                    <table class="table table-striped dv-data-table dv-product-table">
                         <thead>
                             <tr>
-                                <th style="width: 150px;">Foto</th>
-                                <th>Nome e Descrição</th>
+                                <th style="width: 90px;">Foto</th>
+                                <th>Produto</th>
                                 <th>Tamanho</th>
                                 <th>Unid. Medida</th>
                                 <th>Valor</th>
                                 <th>Destaque</th>
                                 <th>Status</th>
-                                <th style="width: 200px">Ações</th>
+                                <th class="text-end" style="width: 165px">Ações</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -76,9 +100,16 @@
                                 </td>
                                 <td>{{ $linha->tamanho_produto }}</td>
                                 <td>{{ $linha->unid_med_produto }}</td>
-                                <td>R${{ $linha->valor_produto }}</td>
-                                <td>{{ $linha->destaque_produto }}</td>
+                                <td><strong class="dv-product-price">R$ {{ number_format($linha->valor_produto, 2, ',', '.') }}</strong></td>
                                 <td>
+                                    @if($linha->destaque_produto === 'SIM')
+                                    <span class="dv-highlight"><i class="bi bi-star-fill"></i> Destaque</span>
+                                    @else
+                                    <span class="dv-muted-label">Normal</span>
+                                    @endif
+                                </td>
+                                <td class="text-end">
+                                    <div class="dv-actions">
 
                                     @if($linha->status_produto === 'ATIVO')
                                     <span class="badge text-bg-success">Ativo</span>
@@ -89,8 +120,8 @@
                                 <td>
 
                                     <!-- Editar produto -->
-                                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalEditarProduto{{ $linha->id_produto }}">
-                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                    <button type="button" class="btn btn-light dv-icon-action dv-edit-action" data-bs-toggle="modal" data-bs-target="#modalEditarProduto{{ $linha->id_produto }}" title="Editar produto" aria-label="Editar produto">
+                                        <i class="bi bi-pencil"></i>
                                     </button>
 
                                     @include('admin.produto.modal.editar', ['produto' => $linha])
@@ -100,8 +131,8 @@
                                     <form action="{{ route('admin.produto.desativar', $linha->id_produto) }} " method="POST">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="btn btn-danger">
-                                            <i class="bi bi-trash3"></i>
+                                        <button type="submit" class="btn btn-light dv-icon-action dv-disable-action" title="Desativar produto" aria-label="Desativar produto">
+                                            <i class="bi bi-eye-slash"></i>
                                         </button>
                                     </form>
                                     @else
@@ -110,22 +141,28 @@
                                     <form action="{{ route('admin.produto.ativar', $linha->id_produto) }} " method="POST">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="btn btn-danger">
-                                            <i class="bi bi-pencil"></i>
+                                        <button type="submit" class="btn btn-light dv-icon-action dv-enable-action" title="Ativar produto" aria-label="Ativar produto">
+                                            <i class="bi bi-eye"></i>
                                         </button>
                                     </form>
                                     @endif
+                                    </div>
 
                                 </td>
                             </tr>
                             @empty
-                            <tr>
-                                <td>Nenhum produto cadastrado</td>
+                            <tr class="dv-empty-row">
+                                <td colspan="8">
+                                    <i class="bi bi-cake2"></i>
+                                    <strong>Nenhum produto cadastrado</strong>
+                                    <span>Adicione o primeiro produto para começar a montar o cardápio.</span>
+                                </td>
                             </tr>
                             @endforelse
 
                         </tbody>
                     </table>
+                    </div>
                 </div>
                 <!-- /.card-body -->
             </div>

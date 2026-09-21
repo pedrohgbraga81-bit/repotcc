@@ -9,7 +9,7 @@
             <!-- Usar caso queira depois
           <img src="{{ asset('dash/assets/img/AdminLTELogo.png') }}" alt="DaVilla Logo" class="brand-image opacity-75 shadow">
            -->
-            <span class="brand-text fw-light">DaVilla Admin</span>
+            <span class="brand-text fw-light">S.A.R.A Admin</span>
 
           </a>
           <!--end::Brand Link-->
@@ -28,7 +28,7 @@
               id="navigation"
             >
               <li class="nav-item menu-open">
-                <a href="#" class="nav-link active">
+                <a href="{{ route('admin.dash') }}" class="nav-link active">
                   <i class="nav-icon bi bi-speedometer"></i>
                   <p>
                     Dashboard
@@ -74,12 +74,6 @@
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="./layout/unfixed-sidebar.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Clientes</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
                     <a href="./layout/fixed-sidebar.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Pedidos</p>
@@ -120,51 +114,6 @@
                 </ul>
               </li>
 
-              <!-- SITE -->
-              <li class="nav-header">SITE</li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-window"></i>
-                  <p>
-                    Conteúdo do site
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="./forms/general.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Banners</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="./forms/general.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Mensagens de contato</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-
-              <!-- SISTEMA -->
-              <li class="nav-header">SISTEMA</li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-gear"></i>
-                  <p>
-                    Sistema
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="./tables/simple.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Usuários</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
             </ul>
             <!--end::Sidebar Menu-->
           </nav>

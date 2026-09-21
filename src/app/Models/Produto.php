@@ -7,7 +7,7 @@ use App\Models\Categoria;
 
 class Produto extends Model
 {
-    protected $table = "tbl_produto";
+    protected $table = "tbl_produtos";
     protected $primaryKey = 'id_produto';
     public $timestamps = true;
     

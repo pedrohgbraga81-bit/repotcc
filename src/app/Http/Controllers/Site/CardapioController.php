@@ -51,7 +51,7 @@ class CardapioController extends Controller
         // dd($produto);
 
         $produtosRelacionados = Produto::where('status_produto', 'ATIVO')
-        ->whereHas('CategoriProduto', function ($query){
+        ->whereHas('CategoriaProduto', function ($query){
             $query->where('status_categoria', 'ATIVO');
         })
         ->where('id_categoria', $produto->id_categoria)

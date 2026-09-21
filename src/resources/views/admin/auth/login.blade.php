@@ -11,13 +11,14 @@
     <div class="login-box">
 
         <div class="login-logo">
-            <a href=""><b>TheGusta</b> Dashboard</a>
+            <img src="{{ asset('davilla/images/logoSara.png') }}" alt="Logo S.A.R.A">
+            <a href=""><b>Painel</b> S.A.R.A</a>
         </div>
 
         <!-- /.login-logo -->
         <div class="card">
             <div class="card-body login-card-body">
-                <p class="login-box-msg">Acesso ao painel Administrativo - TheGUSTA!</p>
+                <p class="login-box-msg">Acesso ao painel administrativo - S.A.R.A</p>
                 @if(session('error'))
                     <div class="alert alert-danger" role="alert">
                         {{ session('error') }}
@@ -34,13 +35,13 @@
                     @csrf
 
                     <div class="input-group mb-3">
-                        <input type="email" name="email_usuario" class="form-control" placeholder="Email" />
+                        <input type="email" name="email_usuario" class="form-control" placeholder="E-mail:" />
                         <div class="input-group-text">
                             <span class="bi bi-envelope"></span>
                         </div>
                     </div>
                     <div class="input-group mb-3">
-                        <input type="password" name="senha_usuario" class="form-control" placeholder="Password" />
+                        <input type="password" name="senha_usuario" class="form-control" placeholder="Senha:" />
                         <div class="input-group-text">
                             <span class="bi bi-lock-fill"></span>
                         </div>

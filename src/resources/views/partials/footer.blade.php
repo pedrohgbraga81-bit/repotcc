@@ -50,7 +50,7 @@
                     <div class="footer-column col-lg-4 col-md-12 col-sm-12">
                         <!--Footer Column-->
                         <div class="footer-widget logo-widget">
-                            <figure class="footer-logo"><img src="{{ asset('davilla/images/img/logo-davilla.svg') }}" alt=""></figure>
+                            <figure class="footer-logo"><img src="{{ asset('davilla/images/logoSara.png') }}" alt=""></figure>
                         </div>
                     </div>
 
@@ -84,7 +84,7 @@
         <div class="footer-bottom">
             <div class="auto-container">
                 <div class="copyright-text">
-                    <p>DaVilla Confeitaria Saudável - Sabor, leveza e carinho em cada detalhe</p>
+                    <p>S.A.R.A - Sistema Automatizado de Reposição e Armazenamento</p>
                 </div>
             </div>
         </div>

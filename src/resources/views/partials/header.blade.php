@@ -6,7 +6,7 @@
         <!-- Main box -->
         <div class="main-box">
             <div class="menu-box">
-                <div class="logo"><a href="index.html"><img src="{{ asset('davilla/images/img/logo-davilla.svg') }}" alt="" title=""></a></div>
+                <div class="logo"><a href="index.html"><img src="{{ asset('davilla/images/logoSara.png') }}" alt="" title=""></a></div>
 
                 <!--Nav Box-->
                 <div class="nav-outer clearfix">
@@ -16,7 +16,6 @@
                             <ul class="navigation menu-left clearfix">
                                 
                                 <li><a href="{{ route('home') }}">Home</a></li>
-                                <li><a href="{{ route('sobre') }}">Sobre</a></li>
                                 <li class="dropdown"><a href="{{ route('cardapio.index') }}">Cardápio</a>
                                     <ul>
                                        @forelse($lista as $linha)
@@ -30,16 +29,6 @@
 
                             <ul class="navigation menu-right clearfix">
                                 <li><a href="{{ route('pedidos') }}">Pedidos</a></li>
-                                <li class="dropdown"><a href="{{ route('regiao.index') }}">Região</a>
-                                    <ul>
-                                        <li><a href="#">Região nível 1</a></li>
-                                        <li class="dropdown"><a href="#">Região nível 1</a>
-                                            <ul>
-                                                <li><a href="#">Região nível 2</a></li>
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </li>
                                 <li><a href="{{ asset('contato') }}">Contato</a></li>
 
 
@@ -83,10 +72,11 @@
                             </div> <!--end shopping-cart -->
                         </div>
 
-                        <!-- Search Btn -->
+                        <!-- Botão Admin -->
                         <div class="search-box">
-                            <button class="search-btn"><i class="fa fa-search"></i></button>
-                            
+                            <a href="{{ route('admin.login') }}">
+                                <img src="{{ asset('davilla/images/img/admin.png') }}" alt="Painel ADMIN">
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -98,7 +88,7 @@
             <div class="auto-container clearfix">
                 <!--Logo-->
                 <div class="logo">
-                    <a href="#" title="Sticky Logo"><img src="{{ asset('davilla/images/img/logo-davilla.svg') }}" alt="Sticky Logo"></a>
+                    <a href="#" title="Sticky Logo"><img src="{{ asset('davilla/images/logoSara.png') }}" alt="Sticky Logo"></a>
                 </div>
 
                 <!--Nav Outer-->
@@ -128,22 +118,6 @@
                 <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
             </nav>
         </div><!-- End Mobile Menu -->
-
-        <!-- Header Search -->
-        <div class="search-popup">
-            <span class="search-back-drop"></span>
-            
-            <div class="search-inner">
-                <button class="close-search"><span class="fa fa-times"></span></button>
-                <form method="post" action="blog-showcase.html">
-                    <div class="form-group">
-                        <input type="search" name="search-field" value="" placeholder="Search..." required="">
-                        <button type="submit"><i class="fa fa-search"></i></button>
-                    </div>
-                </form>
-            </div>
-        </div>
-        <!-- End Header Search -->
 
     </header>
     <!--End Main Header -->

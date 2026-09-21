@@ -54,6 +54,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth:admin')->group(function () {
 
         Route::get('/', [DashController::class, 'index'])->name('dash');
+        Route::get('/dashboard-preview', [DashController::class, 'preview'])->name('dash.preview');
+        Route::get('/dashboard-original', [DashController::class, 'original'])->name('dash.original');
         Route::get('/categorias', [CategoriaController::class, 'index'])->name('categoria.index');
         Route::post('/categorias', [CategoriaController::class, 'store'])->name('categoria.store');
 
@@ -68,5 +70,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/produto', [ProdutoController::class, 'index'])->name('produto.index');
         Route::post('/produto', [ProdutoController::class, 'store'])->name('produto.store');
+        Route::put('/produto/{id}', [ProdutoController::class, 'update'])->name('produto.update');
+        Route::patch('/produto/{id}/desativar', [ProdutoController::class, 'desativar'])->name('produto.desativar');
+        Route::patch('/produto/{id}/ativar', [ProdutoController::class, 'ativar'])->name('produto.ativar');
     });
 }); // FIM DO PREFIX ADMIN

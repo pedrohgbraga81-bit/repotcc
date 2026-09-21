@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Bellaria - a Delicious Cakes and Bakery HTML Template | Home Cake</title>
+<title>S.A.R.A - Sistema Automatizado de Reposição e Armazenamento</title>
 
 <!-- Stylesheets -->
 <link href="{{ asset('davilla/css/bootstrap.css') }}" rel="stylesheet">

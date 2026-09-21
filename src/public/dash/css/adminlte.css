@@ -15200,7 +15200,7 @@ html.maximized-card {
 .login-card-body,
 .register-card-body {
   padding: 20px;
-  color: var(--bs-secondary-color);
+  color: #003d82;
   background-color: var(--bs-body-bg);
   border-top: 0;
 }
