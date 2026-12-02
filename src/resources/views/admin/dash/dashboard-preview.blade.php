@@ -15,7 +15,7 @@
             </div>
             <a class="dv-primary-action" href="{{ route('admin.produto.index') }}">
                 <i class="bi bi-plus-lg"></i>
-                Novo produto
+                Ver catálogo
             </a>
         </div>
 
@@ -37,6 +37,32 @@
                 <span><strong>{{ $metricas['produtosInativos'] }}</strong><small>Produtos inativos</small></span>
             </a>
         </div>
+
+        <section class="dv-material-card" id="controle-materia-prima" aria-labelledby="dv-material-title">
+            <div class="dv-material-heading">
+                <div>
+                    <span class="dv-eyebrow">SEPARAÇÃO POR COR</span>
+                    <h2 id="dv-material-title">Controle da matéria-prima</h2>
+                    <p>Destino previsto para cada objeto identificado pelo sensor RGB.</p>
+                </div>
+                <span class="dv-material-badge"><i class="bi bi-info-circle"></i> Mapeamento do projeto</span>
+            </div>
+            <div class="dv-bin-grid">
+                <div class="dv-bin dv-bin-blue">
+                    <span class="dv-bin-dot"></span>
+                    <div><strong>Azul</strong><small>Aviso: objeto azul na caixa azul</small></div>
+                </div>
+                <div class="dv-bin dv-bin-red">
+                    <span class="dv-bin-dot"></span>
+                    <div><strong>Vermelho</strong><small>Aviso: objeto vermelho na caixa vermelha</small></div>
+                </div>
+                <div class="dv-bin dv-bin-green">
+                    <span class="dv-bin-dot"></span>
+                    <div><strong>Verde</strong><small>Aviso: objeto verde na caixa verde</small></div>
+                </div>
+            </div>
+            <p class="dv-note"><i class="bi bi-info-circle"></i> Este painel informa o destino definido no TCC. O aviso automático quando a peça cair depende da integração do ESP32/Firebase com o sistema.</p>
+        </section>
 
         <div class="dv-grid">
             <section class="dv-card dv-products-card">
@@ -64,7 +90,7 @@
                         <span class="dv-status {{ $produto->status_produto === 'ATIVO' ? 'is-active' : 'is-inactive' }}">
                             {{ $produto->status_produto === 'ATIVO' ? 'Ativo' : 'Inativo' }}
                         </span>
-                        <strong class="dv-price">R$ {{ number_format($produto->valor_produto, 2, ',', '.') }}</strong>
+                        <strong class="dv-price">Caixa {{ ucfirst(strtolower($produto->cor_produto)) }}</strong>
                     </div>
                 @empty
                     <div class="dv-empty">
@@ -80,7 +106,7 @@
                 <h2>O que você quer fazer?</h2>
                 <a class="dv-shortcut" href="{{ route('admin.produto.index') }}">
                     <span><i class="bi bi-plus-circle"></i></span>
-                    <div><strong>Cadastrar produto</strong><small>Adicione um item ao cardápio</small></div>
+                    <div><strong>Ver catálogo de cores</strong><small>Confira as três caixas por cor</small></div>
                     <i class="bi bi-chevron-right"></i>
                 </a>
                 <a class="dv-shortcut" href="{{ route('admin.categoria.index') }}">
@@ -132,7 +158,18 @@
     .dv-shortcuts-card h2 { margin:8px 0 16px; } .dv-shortcut { align-items:center; border-top:1px solid #f3eeee; color:var(--dv-brown); display:flex; gap:12px; padding:13px 0; text-decoration:none; } .dv-shortcut > span { align-items:center; background:#e4f8f7; border-radius:10px; color:var(--dv-teal); display:flex; height:38px; justify-content:center; width:38px; } .dv-shortcut div { flex:1; } .dv-shortcut strong,.dv-shortcut small { display:block; } .dv-shortcut small { color:#918482; font-size:12px; margin-top:2px; } .dv-shortcut > i { color:#c4b8b6; } .dv-shortcut:hover { color:var(--dv-teal); }
     .dv-empty { color:#918482; padding:28px 0; text-align:center; } .dv-empty i { color:var(--dv-pink); font-size:28px; } .dv-empty p { margin:8px 0; } .dv-empty a { color:var(--dv-teal); font-weight:700; }
     .dv-note { align-items:center; background:#fff3f3; border-radius:10px; color:#796d6b; display:flex; font-size:13px; gap:9px; margin-top:24px; padding:13px 16px; } .dv-note i { color:var(--dv-pink); } .dv-note a { color:var(--dv-teal); font-weight:700; }
-    @media (max-width:900px) { .dv-metrics { grid-template-columns:repeat(2,1fr); } .dv-grid { grid-template-columns:1fr; } }
+    .dv-material-card { background:#fff; border-radius:16px; box-shadow:0 5px 20px #4b43420d; margin-bottom:24px; padding:24px; scroll-margin-top:24px; }
+    .dv-material-heading { align-items:flex-start; display:flex; gap:16px; justify-content:space-between; margin-bottom:18px; }
+    .dv-material-heading h2 { color:var(--dv-brown); font-family:'Merienda One',cursive; font-size:20px; margin:7px 0 4px; }
+    .dv-material-heading p { color:#796d6b; margin:0; }
+    .dv-material-badge { background:#e4f8f7; border-radius:20px; color:#338d8a; font-size:12px; padding:8px 12px; white-space:nowrap; }
+    .dv-bin-grid { display:grid; gap:12px; grid-template-columns:repeat(3,1fr); }
+    .dv-bin { align-items:center; border:1px solid #f0eeee; border-radius:12px; display:flex; gap:12px; min-height:76px; padding:14px; }
+    .dv-bin-dot { border-radius:50%; height:18px; width:18px; }
+    .dv-bin-blue .dv-bin-dot { background:#1677d2; } .dv-bin-red .dv-bin-dot { background:#dc3545; } .dv-bin-green .dv-bin-dot { background:#198754; }
+    .dv-bin strong,.dv-bin small { display:block; } .dv-bin strong { color:var(--dv-brown); } .dv-bin small { color:#827674; margin-top:3px; }
+    .dv-material-card .dv-note { margin-bottom:0; }
+    @media (max-width:900px) { .dv-bin-grid { grid-template-columns:1fr; } .dv-material-heading { flex-direction:column; } .dv-metrics { grid-template-columns:repeat(2,1fr); } .dv-grid { grid-template-columns:1fr; } }
     @media (max-width:576px) { .dv-container { padding:0 14px; } .dv-welcome { align-items:flex-start; flex-direction:column; } .dv-metrics { gap:10px; } .dv-metric { padding:13px; } .dv-metric-icon { height:38px; width:38px; } .dv-metric strong { font-size:20px; } .dv-metric small { font-size:11px; } .dv-card { padding:17px; } .dv-product-row { align-items:flex-start; flex-wrap:wrap; } .dv-status { margin-left:66px; } .dv-price { margin-left:auto; } }
 </style>
 @endpush

@@ -1,299 +1,209 @@
-<!--Sidebar Page Container-->
-<div class="sidebar-page-container">
+<style>
+    .pedidos-lista {
+        padding: 42px 0 64px;
+    }
+
+    .pedidos-lista__cabecalho {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .pedidos-lista__cabecalho h2 {
+        margin: 0 0 6px;
+        color: #071a2b;
+        font-size: 28px;
+    }
+
+    .pedidos-lista__cabecalho p,
+    .pedidos-lista__contador {
+        margin: 0;
+        color: #66717c;
+    }
+
+    .pedido-card {
+        margin-bottom: 16px;
+        padding: 22px 24px;
+        border: 1px solid #e8edf0;
+        border-left: 4px solid #00bbf1;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 22px rgba(7, 26, 43, .06);
+    }
+
+    .pedido-card__topo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .pedido-card__numero {
+        margin: 0;
+        color: #071a2b;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .pedido-status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .pedido-status--aguardando { color: #805500; background: #fff3d6; }
+    .pedido-status--andamento { color: #075b78; background: #e2f8ff; }
+    .pedido-status--finalizado { color: #25643a; background: #e7f6eb; }
+    .pedido-status--cancelado { color: #8a3030; background: #fdeaea; }
+    .pedido-status--outro { color: #46515b; background: #edf1f3; }
+
+    .pedido-card__itens {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .pedido-card__item {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid #f0f2f3;
+        color: #35414a;
+    }
+
+    .pedido-card__item:last-child { border-bottom: 0; }
+
+    .pedido-card__destino {
+        color: #66717c;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .pedidos-lista__vazio {
+        padding: 36px 24px;
+        border: 1px dashed #cbd5da;
+        border-radius: 12px;
+        background: #fff;
+        text-align: center;
+    }
+
+    .pedidos-lista__vazio h3 {
+        margin: 0 0 8px;
+        color: #071a2b;
+        font-size: 20px;
+    }
+
+    .pedidos-lista__vazio p {
+        margin: 0;
+        color: #66717c;
+    }
+
+    @media (max-width: 575px) {
+        .pedidos-lista__cabecalho,
+        .pedido-card__topo {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .pedidos-lista__cabecalho h2 {
+            font-size: 24px;
+        }
+
+        .pedido-card {
+            padding: 18px;
+        }
+    }
+</style>
+
+<section class="pedidos-lista">
     <div class="auto-container">
-        <div class="row clearfix">
-
-            <!--Content Side-->
-            <div class="content-side col-lg-9 col-md-12 col-sm-12">
-                <div class="our-shop">
-                    <div class="shop-upper-box clearfix">
-                        <div class="items-label">Showing all 12 results</div>
-                        <div class="orderby">
-                            <select name="orderby" class="sortby-select select2-offscreen">
-                                <option value="popularity">Sort by popularity</option>
-                                <option value="rating">Sort by average rating</option>
-                                <option value="date">Sort by newness</option>
-                                <option value="price">Sort by price: low to high</option>
-                                <option value="price-desc">Sort by price: high to low</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="row clearfix">
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <div class="sale-tag">sale!</div>
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Authentic Macaroons</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price"><del>$29.00</del> $25.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Birthday Cake</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$84.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Candy Lollipop</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span><span class="fa fa-star light"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$15.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Classic Macaroon</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$22.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Coffee Cake</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span><span class="fa fa-star light"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$39.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <div class="sale-tag">sale!</div>
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">French Macaroon</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$17.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Happy Ninja</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$35.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Hearts Lollipop</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$17.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Lemon Lollipop</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$35.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Limo Lollipop</a></h4>
-                                    <div class="rating"></div>
-                                    <div class="price">$32.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <div class="sale-tag">sale!</div>
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Premium Lollipop</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span><span class="fa fa-star light"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price"><del>$15.00</del> $9.00</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shop Item -->
-                        <div class="shop-item col-lg-4 col-md-6 col-sm-12">
-                            <div class="inner-box">
-                                <div class="image-box">
-                                    <figure class="image"><a href="shop-single.html"><img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt=""></a></figure>
-                                    <div class="btn-box"><a href="shopping-cart.html">Add to cart</a></div>
-                                </div>
-                                <div class="lower-content">
-                                    <h4 class="name"><a href="shop-single.html">Yami Makaroons</a></h4>
-                                    <div class="rating"><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star light"></span></div>
-                                    <div class="price">$17.00</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="pedidos-lista__cabecalho">
+            <div>
+                <h2>Acompanhe seus pedidos</h2>
+                <p>Consulte os pedidos registrados e o andamento de cada um.</p>
             </div>
-
-            <!--Sidebar Side-->
-            <div class="sidebar-side sticky-container col-lg-3 col-md-12 col-sm-12">
-                <aside class="sidebar theiaStickySidebar">
-                    <div class="sticky-sidebar">
-
-                        <!-- Search Widget -->
-                        <div class="sidebar-widget search-widget">
-                            <form method="post" action="contact.html">
-                                <div class="form-group">
-                                    <input type="search" name="search-field" value="" placeholder="Search products…" required>
-                                    <button type="submit"><span class="icon fa fa-search"></span></button>
-                                </div>
-                            </form>
-                        </div>
-
-                        <!-- Cart Widget -->
-                        <div class="sidebar-widget cart-widget">
-                            <div class="widget-content">
-                                <h3 class="widget-title">Cart</h3>
-
-                                <div class="shopping-cart">
-                                    <ul class="shopping-cart-items">
-                                        <li class="cart-item">
-                                            <img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt="#" class="thumb" />
-                                            <span class="item-name">Birthday Cake</span>
-                                            <span class="item-quantity">1 x <span class="item-amount">$84.00</span></span>
-                                            <a href="shop-single.html" class="product-detail"></a>
-                                            <button class="remove-item"><span class="fa fa-times"></span></button>
-                                        </li>
-
-                                        <li class="cart-item">
-                                            <img src="{{ asset('davilla/images/recipe_8.jpg') }}" alt="#" class="thumb" />
-                                            <span class="item-name">French Macaroon</span>
-                                            <span class="item-quantity">1 x <span class="item-amount">$13.00</span></span>
-                                            <a href="shop-single.html" class="product-detail"></a>
-                                            <button class="remove-item"><span class="fa fa-times"></span></button>
-                                        </li>
-                                    </ul>
-
-                                    <div class="cart-footer">
-                                        <div class="shopping-cart-total"><strong>Subtotal:</strong> $97.00</div>
-                                        <a href="cart.html" class="theme-btn">View Cart</a>
-                                        <a href="checkout.html" class="theme-btn">Checkout</a>
-                                    </div>
-                                </div> <!--end shopping-cart -->
-                            </div>
-                        </div>
-
-                        <!-- Range Slider Widget -->
-                        <div class="sidebar-widget rangeslider-widget">
-                            <div class="widget-content">
-                                <h3 class="widget-title">Price Filter</h3>
-
-                                <div class="range-slider-one clearfix">
-                                    <div class="price-range-slider"></div>
-                                    <div class="clearfix">
-                                        <div class="pull-left input-box">
-                                            <div class="title">Price:</div>
-                                            <div class="input"><input type="text" class="property-amount" name="field-name" readonly></div>
-                                        </div>
-                                        <div class="pull-right btn-box">
-                                            <a href="#" class="theme-btn"><span class="btn-title">Filtter</span></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Tags Widget -->
-                        <div class="sidebar-widget tags-widget">
-                            <h3 class="widget-title">Tags</h3>
-                            <ul class="tag-list clearfix">
-                                <li><a href="#">Bars</a></li>
-                                <li><a href="#">Caramels</a></li>
-                                <li><a href="#">Chocolate</a></li>
-                                <li><a href="#">Fruit</a></li>
-                                <li><a href="#">Nuts</a></li>
-                                <li><a href="#">Toffees</a></li>
-                                <li><a href="#">Top Rated</a></li>
-                                <li><a href="#">Truffles</a></li>
-                            </ul>
-                        </div>
-
-                    </div>
-                </aside>
-            </div>
+            <p class="pedidos-lista__contador">
+                {{ $pedidos->total() }} {{ $pedidos->total() === 1 ? 'pedido encontrado' : 'pedidos encontrados' }}
+            </p>
         </div>
+
+        @forelse ($pedidos as $pedido)
+            @php
+                $status = strtoupper(trim($pedido->status_venda));
+                $statusClasses = [
+                    'PENDENTE' => 'aguardando',
+                    'AGUARDANDO' => 'aguardando',
+                    'EM ESPERA' => 'aguardando',
+                    'EM ANDAMENTO' => 'andamento',
+                    'EM PREPARO' => 'andamento',
+                    'FINALIZADA' => 'finalizado',
+                    'FINALIZADO' => 'finalizado',
+                    'CONCLUIDA' => 'finalizado',
+                    'ENTREGUE' => 'finalizado',
+                    'CANCELADA' => 'cancelado',
+                    'CANCELADO' => 'cancelado',
+                ];
+                $statusLabels = [
+                    'PENDENTE' => 'Aguardando',
+                    'AGUARDANDO' => 'Aguardando',
+                    'EM ESPERA' => 'Em espera',
+                    'EM ANDAMENTO' => 'Em andamento',
+                    'EM PREPARO' => 'Em preparo',
+                    'FINALIZADA' => 'Finalizado',
+                    'FINALIZADO' => 'Finalizado',
+                    'CONCLUIDA' => 'Concluído',
+                    'ENTREGUE' => 'Entregue',
+                    'CANCELADA' => 'Cancelado',
+                    'CANCELADO' => 'Cancelado',
+                ];
+                $statusClass = $statusClasses[$status] ?? 'outro';
+                $statusLabel = $statusLabels[$status] ?? ucfirst(strtolower(str_replace(['_', '-'], ' ', $status)));
+            @endphp
+
+            <article class="pedido-card">
+                <div class="pedido-card__topo">
+                    <div>
+                        <h3 class="pedido-card__numero">Pedido #{{ $pedido->id_venda }}</h3>
+
+                    </div>
+                    <span class="pedido-status pedido-status--{{ $statusClass }}" aria-label="Status do pedido">
+                        {{ $statusLabel }}
+                    </span>
+                </div>
+
+                <ul class="pedido-card__itens">
+                    @forelse ($itensPorPedido->get($pedido->id_venda, collect()) as $item)
+                        <li class="pedido-card__item">
+                            <span>{{ $item->nome_produto }}</span>
+                            @if (in_array($item->cor_produto, ['AZUL', 'VERMELHO', 'VERDE'], true))
+                                <span class="pedido-card__destino">Caixa {{ ucfirst(strtolower($item->cor_produto)) }}</span>
+                            @endif
+                        </li>
+                    @empty
+                        <li class="pedido-card__item">Itens não informados.</li>
+                    @endforelse
+                </ul>
+
+
+            </article>
+        @empty
+            <div class="pedidos-lista__vazio">
+                <h3>Nenhum pedido cadastrado</h3>
+                <p>Quando novos pedidos forem registrados, eles aparecerão aqui com seus itens e status.</p>
+            </div>
+        @endforelse
+
+        @if ($pedidos->hasPages())
+            <div class="text-center">
+                {{ $pedidos->links('pagination::bootstrap-4') }}
+            </div>
+        @endif
     </div>
-</div>
-<!--End Sidebar Page Container-->
+</section>

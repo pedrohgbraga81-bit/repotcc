@@ -4,13 +4,13 @@
         <div class="sec-title text-center">
             <div class="divider"><img src="{{ asset('davilla/images/icons/divider_1.png') }}" alt=""></div>
             <span class="sub-title">Nossa Vitrine</span>
-            <h2>Nossas delícias Especiais</h2>
-            <p>Conheça algumas das criações da DaVilla, preparadas com carinho para unir sabor, leveza e uma apresentação que encanta em cada detalhe.</p>
+            <h2>Caixas de separação por cor</h2>
+            <p>Conheça as três caixas de separação do S.A.R.A., identificadas pelas cores azul, vermelha e verde.</p>
         </div>
 
         <div class="row">
             <!-- Portfolio Block -->
-            @foreach ($listaProduto->shuffle()->take(8) as $linha)
+            @foreach ($listaProduto->shuffle()->take(3) as $linha)
 
 
             <div class="portfolio-block col-lg-3 col-md-6 col-sm-12">

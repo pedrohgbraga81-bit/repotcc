@@ -28,36 +28,30 @@
                                                 <span class="fa fa-star"></span>
                                             </div>
                                             <a class="reviews" href="#">(2 Avaliações de Clientes)</a>
-                                            <div class="item-price">R${{ number_format($produto->valor_produto, 2, ',', '.' ) }}</div>
+                                            <div class="item-price">Destino: Caixa {{ ucfirst(strtolower($produto->cor_produto)) }}</div>
                                             <div class="text">{{ $produto->descricao_produto }}</div>
                                         </div>
 
-                                        <div class="other-options clearfix">
-                                            <div class="item-quantity">Quantidade <input class="qty" type="number" value="1" name="quantity"></div>
-                                            <button type="button" class="theme-btn add-to-cart"><span class="btn-title">Add a reserva</span></button>
-                                            <ul class="product-meta">
-                                                <li class="posted_in">Categoria: <a href="{{ route('cardapio.categoria', $produto->id_categoria) }}">{{ $produto->CategoriaProduto->nome_categoria }}</a></li>
-                                            </ul>
-                                        </div>
+
                                     </div>
                                 </div>
                             </div>
                             <!--Basic Details-->
-                            
+
                             <!--Product Info Tabs-->
                             <div class="product-info-tabs">
                                 <!--Product Tabs-->
                                 <div class="prod-tabs tabs-box">
-                                
+
                                     <!--Tab Btns-->
                                     <ul class="tab-btns tab-buttons clearfix">
                                         <li data-tab="#prod-details" class="tab-btn">Descrição</li>
                                         <li data-tab="#prod-reviews" class="tab-btn active-btn">Avaliações</li>
                                     </ul>
-                                    
+
                                     <!--Tabs Container-->
                                     <div class="tabs-content">
-                                        
+
                                         <!--Tab-->
                                         <div class="tab" id="prod-details">
                                             <h2 class="title">Descrição</h2>
@@ -65,7 +59,7 @@
                                                 <p>{{ $produto->descricao_produto }}</p>
                                             </div>
                                         </div>
-                                        
+
                                         <!--Tab-->
                                         <div class="tab active-tab" id="prod-reviews">
                                             <h2 class="title">Avaliações para {{ $produto->nome_produto }}</h2>
@@ -77,9 +71,9 @@
                                                         <div class="author-thumb"><img src="" alt=""></div>
                                                         <div class="comment-inner">
                                                             <div class="comment-info clearfix">
-                                                                <strong class="name">Stuart</strong> 
+                                                                <strong class="name">Stuart</strong>
                                                                 <span class="date">– 07 Jun</span>
-                                                            </div> 
+                                                            </div>
                                                             <div class="rating">
                                                                 <span class="fa fa-star"></span>
                                                                 <span class="fa fa-star"></span>
@@ -91,16 +85,16 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                                 <!--Comment Box-->
                                                 <div class="comment-box">
                                                     <div class="comment">
                                                         <div class="author-thumb"><img src="" alt=""></div>
                                                         <div class="comment-inner">
                                                              <div class="comment-info clearfix">
-                                                                <strong class="name">Maria</strong> 
+                                                                <strong class="name">Maria</strong>
                                                                 <span class="date">– 07 Jun</span>
-                                                            </div> 
+                                                            </div>
                                                             <div class="rating">
                                                                 <span class="fa fa-star"></span>
                                                                 <span class="fa fa-star"></span>
@@ -113,7 +107,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            
+
                                             <!--Comment Form-->
                                             <div class="comment-form">
                                                 <div class="sub-title">Adicionar um comentário</div>
@@ -129,7 +123,7 @@
                                                             <a href="#"><span class="fa fa-star"></span></a>
                                                         </div>
                                                     </div>
-                                                    <form method="post" action="blog-showcase.html"> 
+                                                    <form method="post" action="blog-showcase.html">
                                                         <div class="row clearfix">
                                                             <div class="col-lg-12 col-md-12 col-sm-12 form-group">
                                                                 <div class="field-label">Sua avaliação *</div>
@@ -140,7 +134,7 @@
                                                                 <div class="field-label">Nome *</div>
                                                                 <input type="text" name="username" placeholder="" required="">
                                                             </div>
-                                                            
+
                                                             <div class="col-lg-6 col-md-12 col-sm-12 form-group">
                                                                 <div class="field-label">E-mail *</div>
                                                                 <input type="email" name="email" placeholder="" required="">
@@ -153,12 +147,12 @@
                                                     </form>
                                                 </div>
                                             </div>
-                                        </div>  
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <!--End Product Info Tabs-->
-                            
+
                             <!-- Related Products -->
                             <div class="related-products">
                                 <div class="sec-title">
@@ -188,7 +182,7 @@
                                                     </span>
                                                 </div>
 
-                                                <div class="price">{{ number_format($produtoRelacionado->valor_produto, 2, ',' , '.') }}</div>
+                                                <div class="price">Caixa {{ ucfirst(strtolower($produtoRelacionado->cor_produto)) }}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -198,7 +192,7 @@
                         </div><!-- Product Detail -->
                     </div><!-- End Shop Single -->
                 </div>
-                
+
                 <!--Sidebar Side-->
                 <div class="sidebar-side sticky-container col-lg-3 col-md-12 col-sm-12">
                     <aside class="sidebar theiaStickySidebar">
@@ -212,12 +206,12 @@
                                     </div>
                                 </form>
                             </div>
-                            
+
                             <!-- Cart Widget -->
                             <div class="sidebar-widget cart-widget">
                                 <div class="widget-content">
                                     <h3 class="widget-title">Reserva</h3>
-                                    
+
                                     <div class="shopping-cart">
                                         <ul class="shopping-cart-items">
                                             <li class="cart-item">

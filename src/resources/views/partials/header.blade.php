@@ -6,7 +6,7 @@
         <!-- Main box -->
         <div class="main-box">
             <div class="menu-box">
-                <div class="logo"><a href="index.html"><img src="{{ asset('davilla/images/logoSara.png') }}" alt="" title=""></a></div>
+                <div class="logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSara.png') }}" alt="Logo do projeto S.A.R.A." title="S.A.R.A."></a></div>
 
                 <!--Nav Box-->
                 <div class="nav-outer clearfix">
@@ -88,7 +88,7 @@
             <div class="auto-container clearfix">
                 <!--Logo-->
                 <div class="logo">
-                    <a href="#" title="Sticky Logo"><img src="{{ asset('davilla/images/logoSara.png') }}" alt="Sticky Logo"></a>
+                    <a href="{{ route('home') }}" title="S.A.R.A."><img src="{{ asset('davilla/images/logoSara.png') }}" alt="Logo do projeto S.A.R.A."></a>
                 </div>
 
                 <!--Nav Outer-->
@@ -103,7 +103,7 @@
 
         <!-- Mobile Header -->
         <div class="mobile-header">
-            <div class="logo"><a href="index.html"><img src="{{ asset('davilla/images/the-gusta-texto.svg') }}" alt="" title=""></a></div>
+            <div class="logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSaraDeitada.png') }}" alt="Logo do projeto S.A.R.A." title="S.A.R.A."></a></div>
 
             <!--Nav Box-->
             <div class="nav-outer clearfix">
@@ -114,7 +114,7 @@
         <!-- Mobile Menu  -->
         <div class="mobile-menu">            
             <nav class="menu-box">
-                <div class="nav-logo"><a href="index.html"><img src="{{ asset('davilla/images/the-gusta-texto.svg') }}" alt="" title=""></a></div> 
+                <div class="nav-logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSaraDeitada.png') }}" alt="Logo do projeto S.A.R.A." title="S.A.R.A."></a></div>
                 <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
             </nav>
         </div><!-- End Mobile Menu -->

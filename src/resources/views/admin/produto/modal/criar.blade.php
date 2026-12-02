@@ -20,6 +20,15 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
+                                <label for="cor_produto" class="form-label">Cor de destino</label>
+                                <select class="form-select" id="cor_produto" name="cor_produto" required>
+                                    <option value="" selected>Selecione uma cor disponivel</option>
+                                    @foreach ($coresDisponiveis as $valor => $nome)
+                                        <option value="{{ $valor }}">{{ $nome }}</option>
+                                    @endforeach
+                                </select>
+                                <div class="form-text">O catalogo permite um objeto para cada cor RGB.</div>
+                            </div>                            <div class="col-md-6 mb-3">
                                 <label for="id_categoria" class="form-label">Categoria</label>
                                 <select class="form-select" id="id_categoria" name="id_categoria" aria-describedby="alerta-id_categoria" required>
                                     <option value="" selected>Selecione uma categoria</option>

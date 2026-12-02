@@ -21,8 +21,9 @@ class CardapioController extends Controller
         // Busca produtos ativos da categoria
         $listaProduto = Produto::with('CategoriaProduto')
         ->where('status_produto', 'ATIVO')
+        ->whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
         ->whereHas('CategoriaProduto', function ($query) {
-            $query->where('status_produto', 'ATIVO');
+            $query->where('status_categoria', 'ATIVO');
         })
         ->orderBy('ordem_produto')
         ->get();
@@ -42,6 +43,7 @@ class CardapioController extends Controller
         
         $produto = Produto::with('CategoriaProduto')
         ->where('status_produto', 'ATIVO')
+        ->whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
         ->whereHas('CategoriaProduto', function ($query){
             $query->where('status_categoria', 'ATIVO');
         })
@@ -51,6 +53,7 @@ class CardapioController extends Controller
         // dd($produto);
 
         $produtosRelacionados = Produto::where('status_produto', 'ATIVO')
+        ->whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
         ->whereHas('CategoriaProduto', function ($query){
             $query->where('status_categoria', 'ATIVO');
         })
@@ -74,6 +77,7 @@ class CardapioController extends Controller
 
         $listaProduto = Produto::with('CategoriaProduto')
         ->where('status_produto', 'ATIVO')
+        ->whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
         ->whereHas('CategoriaProduto', function ($query){
             $query->where('status_categoria', 'ATIVO');
         })

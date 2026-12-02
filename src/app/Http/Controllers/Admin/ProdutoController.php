@@ -13,14 +13,22 @@ class ProdutoController extends Controller
 {
     public function index()
     {
-        $produtos = Produto::orderBy('ordem_produto')->get();
+        $produtos = Produto::whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
+            ->orderBy('ordem_produto')
+            ->get();
+
+        $cores = ['AZUL' => 'Azul', 'VERMELHO' => 'Vermelho', 'VERDE' => 'Verde'];
+        $coresDisponiveis = array_diff_key(
+            $cores,
+            array_flip($produtos->pluck('cor_produto')->all())
+        );
 
         $categoria = Categoria::where('status_categoria', 'ATIVO')
         ->orderBy('nome_categoria')
         ->get();
 
        
-        return view('admin.produto.index', compact('produtos', 'categoria'));
+        return view('admin.produto.index', compact('produtos', 'categoria', 'cores', 'coresDisponiveis'));
     }
 
     public function store(Request $request)
@@ -32,6 +40,7 @@ class ProdutoController extends Controller
             'tamanho_produto' => 'required|string|max:10',
             'unid_med_produto' => 'required|string|max:2',
             'valor_produto' => 'required|numeric|min:0',
+            'cor_produto' => 'required|in:AZUL,VERMELHO,VERDE|unique:tbl_produtos,cor_produto',
             'foto_produto' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
             'destaque_produto' => 'required|in:SIM,NAO',
             'ordem_produto' => 'required|integer',
@@ -48,6 +57,7 @@ class ProdutoController extends Controller
         Produto::create([
             'nome_produto' => $request->nome_produto,
             'slug_produto' => $slugProduto,
+            'cor_produto' => $request->cor_produto,
             'id_categoria' => $request->id_categoria,
             'descricao_produto' => $request->descricao_produto,
             'tamanho_produto' => $request->tamanho_produto,
@@ -105,6 +115,7 @@ class ProdutoController extends Controller
             'tamanho_produto' => 'required|string|max:10',
             'unid_med_produto' => 'required|string|max:2',
             'valor_produto' => 'required|numeric|min:0',
+            'cor_produto' => 'required|in:AZUL,VERMELHO,VERDE|unique:tbl_produtos,cor_produto,' . $id . ',id_produto',
             'foto_produto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'destaque_produto' => 'required|in:SIM,NAO',
             'ordem_produto' => 'required|integer',
@@ -128,6 +139,7 @@ class ProdutoController extends Controller
         $produto->update([
             'nome_produto' => $request->nome_produto,
             'slug_produto' => $slugProduto,
+            'cor_produto' => $request->cor_produto,
             'id_categoria' => $request->id_categoria,
             'descricao_produto' => $request->descricao_produto,
             'tamanho_produto' => $request->tamanho_produto,

@@ -20,6 +20,15 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
+                                <label for="cor_produto" class="form-label">Cor de destino</label>
+                                <select class="form-select" id="cor_produto" name="cor_produto" required>
+                                    @foreach ($cores as $valor => $nome)
+                                        <option value="{{ $valor }}" @selected($produto->cor_produto === $valor)>{{ $nome }}</option>
+                                    @endforeach
+                                </select>
+                                <div class="form-text">Cada cor corresponde a uma caixa de destino.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
                                 <label for="id_categoria" class="form-label">Categoria</label>
                                 <select class="form-select" id="id_categoria" name="id_categoria" aria-describedby="alerta-id_categoria" required>
                                     <option value="">Selecione uma categoria</option>

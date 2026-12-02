@@ -25,6 +25,7 @@ class HomeController extends Controller
         // Busca produtos ativos da categoria
         $listaProduto = Produto::with('CategoriaProduto')
         ->where('status_produto', 'ATIVO')
+        ->whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
         ->inRandomOrder()
         ->limit(8)
         ->get();
@@ -35,4 +36,9 @@ class HomeController extends Controller
 
     
     
+    public function linkProduto(string $slug)
+    {
+        return redirect()->route('cardapio.produto', $slug);
+    }
+
 }

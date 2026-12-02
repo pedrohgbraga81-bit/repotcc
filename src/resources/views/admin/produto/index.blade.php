@@ -14,12 +14,16 @@
             <div>
                 <span class="dv-eyebrow">CATÁLOGO</span>
                 <h1>Seus produtos</h1>
-                <p>Gerencie os sabores, preços e destaques do cardápio DaVilla.</p>
+                <p>Gerencie as três caixas e seus destinos por cor.</p>
             </div>
-            <button type="button" class="btn btn-primary dv-main-action" data-bs-toggle="modal" data-bs-target="#modalNovoProduto">
-                <i class="bi bi-plus-lg"></i>
-                Novo produto
-            </button>
+            @if (count($coresDisponiveis) > 0)
+                <button type="button" class="btn btn-primary dv-main-action" data-bs-toggle="modal" data-bs-target="#modalNovoProduto">
+                    <i class="bi bi-plus-lg"></i>
+                    Cadastrar cor disponível
+                </button>
+            @else
+                <span class="dv-muted-label">As tres cores ja estao cadastradas.</span>
+            @endif
         </div>
 
         <div class="dv-summary-grid">
@@ -71,6 +75,7 @@
                             <tr>
                                 <th style="width: 90px;">Foto</th>
                                 <th>Produto</th>
+                                <th>Cor</th>
                                 <th>Tamanho</th>
                                 <th>Unid. Medida</th>
                                 <th>Valor</th>
@@ -98,9 +103,20 @@
                                     </div>
 
                                 </td>
+                                                                <td>
+                                    <span class="badge" style="background-color: {{ ['AZUL' => '#1677d2', 'VERMELHO' => '#dc3545', 'VERDE' => '#198754'][$linha->cor_produto] ?? '#6c757d' }}">
+                                        {{ $cores[$linha->cor_produto] ?? $linha->cor_produto }}
+                                    </span>
+                                </td>
                                 <td>{{ $linha->tamanho_produto }}</td>
                                 <td>{{ $linha->unid_med_produto }}</td>
-                                <td><strong class="dv-product-price">R$ {{ number_format($linha->valor_produto, 2, ',', '.') }}</strong></td>
+                                <td>
+                                    @if ($linha->valor_produto > 0)
+                                        <strong class="dv-product-price">R$ {{ number_format($linha->valor_produto, 2, ',', '.') }}</strong>
+                                    @else
+                                        <span class="dv-muted-label">Protótipo S.A.R.A.</span>
+                                    @endif
+                                </td>
                                 <td>
                                     @if($linha->destaque_produto === 'SIM')
                                     <span class="dv-highlight"><i class="bi bi-star-fill"></i> Destaque</span>

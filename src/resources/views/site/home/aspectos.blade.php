@@ -2,7 +2,7 @@
  @php
     $features = asset('davilla/images/img/fundo.jpg')
  @endphp
-    <div class="features-section">
+    <div class="features-section" id="projeto-sara">
         <div class="shape_wrapper shape_one">
             <div class="shape_inner shape_two" style="background-image: url('{{ $features }}');"><div class="overlay"></div></div>
         </div>
@@ -19,8 +19,8 @@
                             <!-- cake img -->
                             <div class="icon flaticon-technology"></div>
                         </div>
-                        <h3>Tradição</h3>
-                        <p>Lorem ipsum dolor amet, consectetur adipiscing elit. Nam consectetur facilisis aliquet.</p>
+                        <h3>O objetivo</h3>
+                        <p>Automatizar uma etapa de processos empresariais que costuma consumir tempo, usando recursos já consolidados na indústria.</p>
                     </div>
                 </div>
 
@@ -34,8 +34,8 @@
                             <!-- cake img -->
                             <div class="icon flaticon-food-7"></div>
                         </div>
-                        <h3>Qualidade</h3>
-                        <p>Amet interdum, diam molestie fusce natoque, nascetur laoreet mattis cras hendrerit.</p>
+                        <h3>O sistema</h3>
+                        <p>Um braço automatizado e uma esteira organizam e separam objetos após programação prévia e solicitação pelo site.</p>
                     </div>
                 </div>
 
@@ -49,8 +49,8 @@
                             <!-- cake img -->
                             <div class="icon flaticon-strawberry"></div>
                         </div>
-                        <h3>Criatividade</h3>
-                        <p>Ullamcorper phasellus per vestibulum, lacus curabitur, rutrum mi fringilla.</p>
+                        <h3>Leitura por cores</h3>
+                        <p>O sensor RGB identifica a cor de cada objeto. A partir dessa leitura e dos comandos do site, o braço realiza a separação.</p>
                     </div>
                 </div>
 
@@ -64,8 +64,8 @@
                             <!-- cake img -->
                             <div class="icon flaticon-food-1"></div>
                         </div>
-                        <h3>Paixão</h3>
-                        <p>Leo sem, justo hymenaeos torquent tristique aliquam et id, ante eu nascetur dis sit enim.</p>
+                        <h3>Resultados dos testes</h3>
+                        <p>Testes controlados demonstraram o funcionamento do sistema: capacidade de carga do braço, transporte pela esteira e separação conforme os comandos.</p>
                     </div>
                 </div>                
             </div>
