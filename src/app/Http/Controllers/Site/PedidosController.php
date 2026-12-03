@@ -3,30 +3,59 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\EventoSara;
+use App\Models\PedidoSara;
+use App\Models\Produto;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PedidosController extends Controller
 {
-    public function pedidos()
+    public function store(Request $request): RedirectResponse
     {
-        $pedidos = DB::table('tbl_vendas')
-            ->select('id_venda', 'status_venda')
-            ->orderByDesc('id_venda')
-            ->paginate(10);
+        $validated = $request->validate([
+            'id_produto' => ['required', 'integer', 'exists:tbl_produtos,id_produto'],
+        ]);
 
-        $idsPedidos = $pedidos->getCollection()->pluck('id_venda');
-        $itensPorPedido = collect();
+        $produto = Produto::query()
+            ->where('id_produto', $validated['id_produto'])
+            ->where('status_produto', 'ATIVO')
+            ->whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
+            ->first();
 
-        if ($idsPedidos->isNotEmpty()) {
-            $itensPorPedido = DB::table('tbl_itens_venda as itens')
-                ->join('tbl_produtos as produtos', 'itens.id_produto', '=', 'produtos.id_produto')
-                ->whereIn('itens.id_venda', $idsPedidos)
-                ->select('itens.id_venda', 'produtos.nome_produto', 'produtos.cor_produto')
-                ->orderBy('itens.id_item')
-                ->get()
-                ->groupBy('id_venda');
+        if ($produto === null) {
+            return back()->withErrors([
+                'id_produto' => 'Esta caixa não está disponível para uma nova solicitação.',
+            ]);
         }
 
-        return view('site.pedidos.pedidos', compact('pedidos', 'itensPorPedido'));
+        $pedido = DB::transaction(function () use ($produto): PedidoSara {
+            $pedido = PedidoSara::create([
+                'codigo_pedido' => (string) Str::uuid(),
+                'id_produto' => $produto->id_produto,
+                'nome_produto' => $produto->nome_produto,
+                'cor_produto' => $produto->cor_produto,
+                'status_pedido' => 'AGUARDANDO_SENSOR',
+            ]);
+
+            EventoSara::create([
+                'id_pedido_sara' => $pedido->id_pedido_sara,
+                'evento' => 'PEDIDO_CRIADO',
+                'cor_detectada' => null,
+                'mensagem' => 'Solicitação recebida; aguardando o objeto e o sensor.',
+                'recebido_em' => now(),
+            ]);
+
+            return $pedido;
+        });
+
+        return redirect()
+            ->route('cardapio.produto', $produto->slug_produto)
+            ->with('pedido_sara', [
+                'codigo' => $pedido->codigo_pedido,
+                'status' => PedidoSara::STATUS_LABELS[$pedido->status_pedido],
+            ]);
     }
 }

@@ -74,9 +74,9 @@
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="./layout/fixed-sidebar.html" class="nav-link">
+                    <a href="{{ route('admin.pedidos.index') }}" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Pedidos</p>
+                      <p>Pedidos S.A.R.A.</p>
                     </a>
                   </li>
                 </ul>

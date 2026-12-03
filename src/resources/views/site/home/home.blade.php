@@ -6,6 +6,5 @@
     @include('site.home.servicos')
     @include('site.home.portifolio')
     @include('site.home.aspectos')
-    @include('site.home.receitas')
     @include('site.home.precos')
 @endsection

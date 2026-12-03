@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'sara' => [
+        'device_token' => env('SARA_DEVICE_TOKEN'),
+    ],
+
 ];

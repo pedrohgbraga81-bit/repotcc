@@ -10,7 +10,7 @@
                 <p>O S.A.R.A. é um sistema de automação industrial que combina braço automatizado, esteira e sensor RGB para separar objetos por cor. Programado previamente e orientado por solicitações feitas pelo site, o projeto busca automatizar uma etapa de trabalho que costuma consumir tempo.</p>
             </div>
             <div class="btn-box text-center">
-                <a href="#projeto-sara" class="theme-btn btn-style-two regular"><span></span>Veja como funciona<span></span></a>
+                <a href="#projeto-sara" class="theme-btn btn-style-two regular"><span></span>Testar<span></span></a>
             </div>
         </div>
     </section>

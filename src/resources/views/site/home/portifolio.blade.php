@@ -8,7 +8,7 @@
             <p>Conheça as três caixas de separação do S.A.R.A., identificadas pelas cores azul, vermelha e verde.</p>
         </div>
 
-        <div class="row">
+        <div class="row justify-content-center">
             <!-- Portfolio Block -->
             @foreach ($listaProduto->shuffle()->take(3) as $linha)
 

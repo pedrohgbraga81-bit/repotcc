@@ -1,4 +1,15 @@
-    <!--Sidebar Page Container-->
+    <style>
+    .sara-order-form { margin-top:18px; }
+    .sara-order-form button { background:#5fcac7; border:0; border-radius:24px; color:#fff; cursor:pointer; font-weight:700; padding:12px 20px; }
+    .sara-order-form button:hover { background:#4b4342; }
+    .sara-form-error { color:#a33232; font-size:13px; margin:8px 0 0; }
+    .sara-order-confirmation { background:#e8f8ef; border-left:4px solid #299b61; border-radius:8px; color:#247c4b; margin-top:14px; padding:12px 15px; }
+    .sara-process-card { background:#fff8f8; border-radius:12px; margin:24px 0; padding:22px 24px; }
+    .sara-process-card h3 { color:#4b4342; font-size:19px; margin:0 0 12px; }
+    .sara-process-card ol { color:#665b59; margin:0; padding-left:21px; }
+    .sara-process-card li { margin:7px 0; }
+</style>
+<!--Sidebar Page Container-->
     <div class="sidebar-page-container">
         <div class="auto-container">
             <div class="row clearfix">
@@ -14,22 +25,22 @@
                                     <div class="image-column col-md-6 col-sm-12">
                                         <figure class="image">
                                             <a href="{{ asset('davilla/images/'. $produto->foto_produto ) }}" class="lightbox-image" title="{{ $produto->nome_produto }}">
-                                            <img src= {{ asset('davilla/images/'. $produto->foto_produto ) }} alt="{{ $produto->nome_produto }}"><span class="icon fa fa-search"></span></a>
+                                            <img src="{{ asset('davilla/images/'. $produto->foto_produto) }}" alt="{{ $produto->nome_produto }}"><span class="icon fa fa-search"></span></a>
                                         </figure>
                                     </div>
                                     <div class="info-column col-md-6 col-sm-12">
                                         <div class="details-header">
                                             <h4>{{ $produto->nome_produto }}</h4>
-                                            <div class="rating">
-                                                <span class="fa fa-star"></span>
-                                                <span class="fa fa-star"></span>
-                                                <span class="fa fa-star"></span>
-                                                <span class="fa fa-star"></span>
-                                                <span class="fa fa-star"></span>
-                                            </div>
-                                            <a class="reviews" href="#">(2 Avaliações de Clientes)</a>
+
                                             <div class="item-price">Destino: Caixa {{ ucfirst(strtolower($produto->cor_produto)) }}</div>
                                             <div class="text">{{ $produto->descricao_produto }}</div>
+                                            @include('site.produto.form-adicionar', ['produto' => $produto])
+                                                                                        @if (session('pedido_sara'))
+                                                <div class="sara-order-confirmation" role="status">
+                                                    Pedido #{{ strtoupper(substr(session('pedido_sara.codigo'), 0, 8)) }} adicionado à fila.
+                                                    Status: {{ session('pedido_sara.status') }}.
+                                                </div>
+                                            @endif
                                         </div>
 
 
@@ -38,120 +49,15 @@
                             </div>
                             <!--Basic Details-->
 
-                            <!--Product Info Tabs-->
-                            <div class="product-info-tabs">
-                                <!--Product Tabs-->
-                                <div class="prod-tabs tabs-box">
-
-                                    <!--Tab Btns-->
-                                    <ul class="tab-btns tab-buttons clearfix">
-                                        <li data-tab="#prod-details" class="tab-btn">Descrição</li>
-                                        <li data-tab="#prod-reviews" class="tab-btn active-btn">Avaliações</li>
-                                    </ul>
-
-                                    <!--Tabs Container-->
-                                    <div class="tabs-content">
-
-                                        <!--Tab-->
-                                        <div class="tab" id="prod-details">
-                                            <h2 class="title">Descrição</h2>
-                                            <div class="content">
-                                                <p>{{ $produto->descricao_produto }}</p>
-                                            </div>
-                                        </div>
-
-                                        <!--Tab-->
-                                        <div class="tab active-tab" id="prod-reviews">
-                                            <h2 class="title">Avaliações para {{ $produto->nome_produto }}</h2>
-                                            <!--Reviews Container-->
-                                            <div class="comments-area">
-                                                <!--Comment Box-->
-                                                <div class="comment-box">
-                                                    <div class="comment">
-                                                        <div class="author-thumb"><img src="" alt=""></div>
-                                                        <div class="comment-inner">
-                                                            <div class="comment-info clearfix">
-                                                                <strong class="name">Stuart</strong>
-                                                                <span class="date">– 07 Jun</span>
-                                                            </div>
-                                                            <div class="rating">
-                                                                <span class="fa fa-star"></span>
-                                                                <span class="fa fa-star"></span>
-                                                                <span class="fa fa-star"></span>
-                                                                <span class="fa fa-star"></span>
-                                                                <span class="fa fa-star light"></span>
-                                                            </div>
-                                                            <div class="text">This will go great with my Hoodie that I ordered a few weeks ago.</div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <!--Comment Box-->
-                                                <div class="comment-box">
-                                                    <div class="comment">
-                                                        <div class="author-thumb"><img src="" alt=""></div>
-                                                        <div class="comment-inner">
-                                                             <div class="comment-info clearfix">
-                                                                <strong class="name">Maria</strong>
-                                                                <span class="date">– 07 Jun</span>
-                                                            </div>
-                                                            <div class="rating">
-                                                                <span class="fa fa-star"></span>
-                                                                <span class="fa fa-star"></span>
-                                                                <span class="fa fa-star"></span>
-                                                                <span class="fa fa-star"></span>
-                                                                <span class="fa fa-star light"></span>
-                                                            </div>
-                                                            <div class="text">Love this shirt! The ninja near and dear to my heart.</div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!--Comment Form-->
-                                            <div class="comment-form">
-                                                <div class="sub-title">Adicionar um comentário</div>
-                                                <div class="form-outer">
-                                                    <p>Seu e-mail não será publicado. Os campos obrigatórios estão marcados com *</p>
-                                                    <div class="rating-box">
-                                                        <div class="field-label">Sua avaliação</div>
-                                                        <div class="rating">
-                                                            <a href="#"><span class="fa fa-star"></span></a>
-                                                            <a href="#"><span class="fa fa-star"></span></a>
-                                                            <a href="#"><span class="fa fa-star"></span></a>
-                                                            <a href="#"><span class="fa fa-star"></span></a>
-                                                            <a href="#"><span class="fa fa-star"></span></a>
-                                                        </div>
-                                                    </div>
-                                                    <form method="post" action="blog-showcase.html">
-                                                        <div class="row clearfix">
-                                                            <div class="col-lg-12 col-md-12 col-sm-12 form-group">
-                                                                <div class="field-label">Sua avaliação *</div>
-                                                                <textarea name="message" placeholder=""></textarea>
-                                                            </div>
-
-                                                            <div class="col-lg-6 col-md-12 col-sm-12 form-group">
-                                                                <div class="field-label">Nome *</div>
-                                                                <input type="text" name="username" placeholder="" required="">
-                                                            </div>
-
-                                                            <div class="col-lg-6 col-md-12 col-sm-12 form-group">
-                                                                <div class="field-label">E-mail *</div>
-                                                                <input type="email" name="email" placeholder="" required="">
-                                                            </div>
-
-                                                            <div class="col-lg-12 col-md-12 col-sm-12 form-group text-right">
-                                                                <input type="submit" name="submit" value="Submit">
-                                                            </div>
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--End Product Info Tabs-->
+                            <section class="sara-process-card">
+                                <h3>Etapas da triagem</h3>
+                                <ol>
+                                    <li>O pedido entra na fila do S.A.R.A.</li>
+                                    <li>O sensor TCS3200 identifica a cor do objeto.</li>
+                                    <li>O mecanismo direciona o objeto para a caixa correspondente.</li>
+                                    <li>O sensor de queda confirma a chegada e gera a notificação no admin.</li>
+                                </ol>
+                            </section>
 
                             <!-- Related Products -->
                             <div class="related-products">
@@ -165,22 +71,14 @@
                                     <div class="shop-item col-lg-4 col-md-6 col-sm-12">
                                         <div class="inner-box">
                                             <div class="image-box">
-                                                <div class="sale-tag">sale!</div>
+
                                                 <figure class="image">
-                                                    <a href="{{ route('cardapio.produto', $produtoRelacionado->slug_produto) }}"><img src="{{ asset('davilla/images/'. $produtoRelacionado->foto_produto) }}" alt=""></a>
+                                                    <a href="{{ route('cardapio.produto', $produtoRelacionado->slug_produto) }}"><img src="{{ asset('davilla/images/'. $produtoRelacionado->foto_produto) }}" alt="{{ $produtoRelacionado->nome_produto }}"></a>
                                                 </figure>
-                                                <div class="btn-box"><a href="shopping-cart.html">Add a reserva</a></div>
+                                                <div class="btn-box">@include('site.produto.form-adicionar', ['produto' => $produtoRelacionado])</div>
                                             </div>
                                             <div class="lower-content">
-                                                <h4 class="name"><a href="{{$produtoRelacionado->slug_produto}}">{{ $produtoRelacionado->nome_produto }}</a></h4>
-                                                <div class="rating">
-                                                    <span class="fa fa-star"></span>
-                                                    <span class="fa fa-star"></span>
-                                                    <span class="fa fa-star"></span>
-                                                    <span class="fa fa-star"></span>
-                                                    <span class="fa fa-star light">
-                                                    </span>
-                                                </div>
+                                                <h4 class="name"><a href="{{ route('cardapio.produto', $produtoRelacionado->slug_produto) }}">{{ $produtoRelacionado->nome_produto }}</a></h4>
 
                                                 <div class="price">Caixa {{ ucfirst(strtolower($produtoRelacionado->cor_produto)) }}</div>
                                             </div>
@@ -207,30 +105,7 @@
                                 </form>
                             </div>
 
-                            <!-- Cart Widget -->
-                            <div class="sidebar-widget cart-widget">
-                                <div class="widget-content">
-                                    <h3 class="widget-title">Reserva</h3>
 
-                                    <div class="shopping-cart">
-                                        <ul class="shopping-cart-items">
-                                            <li class="cart-item">
-                                                <img src="{{ asset('davilla/images/pricing.png') }}" alt="#" class="thumb" />
-                                                <span class="item-name">Birthday Cake</span>
-                                                <span class="item-quantity">1 x <span class="item-amount">$84.00</span></span>
-                                                <a href="shop-single.html" class="product-detail"></a>
-                                                <button class="remove-item"><span class="fa fa-times"></span></button>
-                                            </li>
-
-                                        <div class="cart-footer">
-                                            <div class="shopping-cart-total"><strong>Subtotal:</strong> $97.00</div>
-                                            <a href="cart.html" class="theme-btn">Reservar</a>
-                                        </div>
-                                    </div> <!--end shopping-cart -->
-                                </div>
-                            </div>
-
-                            <!-- Tags Widget -->
                             <div class="sidebar-widget tags-widget">
                                 <h3 class="widget-title">Categorias</h3>
                                 <ul class="tag-list clearfix">

@@ -69,10 +69,6 @@
                     </div>
                 </div>                
             </div>
-
-            <div class="btn-box">
-                <a href="{{ route('sobre') }}" class="theme-btn btn-style-two large"><span></span>Conheça a DaVilla<span></span></a>
-            </div>
         </div>
     </div>
     <!-- End Features Section -->

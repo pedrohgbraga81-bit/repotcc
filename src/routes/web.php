@@ -17,13 +17,17 @@ use App\Http\Controllers\Admin\CategoriaController;
 use App\Http\Controllers\Admin\ProdutoController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\PedidosSaraController;
 
 
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::view('/sobre', 'site.sobre.sobre')->name('sobre');
 Route::get('/cardapio', [CardapioController::class, 'cardapio'])->name('cardapio.index');
-Route::get('/pedidos', [PedidosController::class, 'pedidos'])
+Route::post('/pedidos', [PedidosController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('pedidos.store');
+Route::get('/pedidos', fn () => redirect()->route('admin.pedidos.index'))
     ->middleware('auth:admin')
     ->name('pedidos');
 // Region lookup has no data or page yet.
@@ -59,6 +63,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashController::class, 'index'])->name('dash');
         Route::get('/dashboard-preview', [DashController::class, 'preview'])->name('dash.preview');
         Route::get('/dashboard-original', [DashController::class, 'original'])->name('dash.original');
+        Route::get('/pedidos', [PedidosSaraController::class, 'index'])->name('pedidos.index');
+        Route::get('/pedidos/notificacoes', [PedidosSaraController::class, 'notificacoes'])->name('pedidos.notificacoes');
         Route::get('/categorias', [CategoriaController::class, 'index'])->name('categoria.index');
         Route::post('/categorias', [CategoriaController::class, 'store'])->name('categoria.store');
 

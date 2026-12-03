@@ -6,7 +6,7 @@
                 <h2>Caixas de separação por cor</h2>
             </div>
 
-            <div class="row">
+            <div class="row justify-content-center">
                 <!-- Pricing Table -->
                   @foreach ( $listaProduto->shuffle()->take(3) as $linha)
 
